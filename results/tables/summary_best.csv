@@ -1,0 +1,11 @@
+track,best_metric,best_value,dataset_id,noise_type,noise_level,wavelet,level,threshold_mode,threshold_strategy,homomorphic
+track_a,PSNR,30.36278689977712,7,real_oct,,db4,4.0,soft,sure,False
+track_a,SSIM,0.7782621746481918,8,real_oct,,sym8,4.0,soft,sure,False
+track_a,MSE,0.0009198591019371,7,real_oct,,db4,4.0,soft,sure,False
+track_a,CNR,1.4982668358542104,13,real_oct,,haar,4.0,soft,visu,False
+track_a,ENL,37.99869618841995,1,real_oct,,db2,4.0,soft,visu,False
+track_b,PSNR,42.30241649002785,8,gaussian,0.01,db8,4.0,soft,bayes,False
+track_b,SSIM,0.9591856846943516,8,gaussian,0.01,db8,4.0,soft,bayes,False
+track_b,MSE,5.885161036410316e-05,8,gaussian,0.01,db8,4.0,soft,bayes,False
+track_b,CNR,1.5690281395597152,13,poisson,10.0,haar,4.0,soft,visu,False
+track_b,ENL,53.60481836769444,1,salt_and_pepper,0.1,db8,4.0,soft,visu,False
