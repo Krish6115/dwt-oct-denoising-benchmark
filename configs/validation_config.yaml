@@ -1,0 +1,43 @@
+# ==============================================================================
+# VALIDATION BATCH CONFIG — Small subset for quick testing
+# ==============================================================================
+
+dataset:
+  root: "Sparsity_SDOCT_DATASET_2012"
+  subset: [1, 5, 10]  # 3 representative datasets
+
+# Reduced parameter set for validation
+wavelets: ["haar", "db4", "sym4"]
+levels: [2, 3]
+threshold_modes: ["hard", "soft"]
+threshold_strategies: ["visu", "bayes"]
+
+track_a:
+  enabled: true
+  homomorphic_modes: [false, true]
+
+track_b:
+  enabled: true
+  noise_models:
+    gaussian:
+      sigma: [0.03, 0.10]
+    speckle:
+      variance: [0.03, 0.10]
+    salt_and_pepper:
+      amount: [0.03, 0.10]
+
+baselines:
+  gaussian_filter:
+    sigma: [1.0]
+  median_filter:
+    size: [3]
+
+rois:
+  default:
+    signal: [156, 364, 192, 776]
+    background: [10, 78, 192, 776]
+
+seed: 42
+save_images: false
+save_figures: true
+output_dir: "results"
