@@ -1,0 +1,114 @@
+figure_file,location,format,width,height,source,description,related_paper_figure,usable,needs_regeneration
+Averaged Image.tif,P_code_Final_Code for publication,TIFF,960,508,Project Workspace,File: Averaged Image.tif,None,No,No
+Raw Image.tif,P_code_Final_Code for publication,TIFF,960,508,Project Workspace,File: Raw Image.tif,None,No,No
+result.tif,P_code_Final_Code for publication,TIFF,960,508,Project Workspace,File: result.tif,None,No,No
+10_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\10,TIFF,960,540,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+10_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\10,TIFF,960,540,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\10,TIFF,960,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+11_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\11,TIFF,980,550,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+11_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\11,TIFF,980,550,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\11,TIFF,980,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+12_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\12,TIFF,980,550,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+12_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\12,TIFF,980,550,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\12,TIFF,980,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+13_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\13,TIFF,970,530,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+13_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\13,TIFF,970,530,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\13,TIFF,970,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+14_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\14,TIFF,980,550,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+14_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\14,TIFF,980,550,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\14,TIFF,980,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+15_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\15,TIFF,950,540,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+15_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\15,TIFF,950,540,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\15,TIFF,950,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+16_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\16,TIFF,970,530,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+16_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\16,TIFF,970,530,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\16,TIFF,970,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+17_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\17,TIFF,960,530,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+17_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\17,TIFF,960,530,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\17,TIFF,960,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+1_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\1,TIFF,970,520,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+1_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\1,TIFF,970,520,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+D_1_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\1\Distant\1,TIFF,1000,562,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+D_2_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\1\Distant\2,TIFF,1000,562,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+D_3_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\1\Distant\3,TIFF,1000,562,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+4_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\1\Distant\4,TIFF,1000,562,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\1,TIFF,970,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+V_1_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\1\Unregistered\1,TIFF,1000,562,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+V_1_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\1\Unregistered\1,TIFF,1000,562,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+2_R_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\2,TIFF,980,530,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+2_R_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\2,TIFF,980,530,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\2,TIFF,980,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+V22_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\2\Unregistered\2,TIFF,1000,562,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+V2_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\2\Unregistered\2,TIFF,1000,562,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+3_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\3,TIFF,960,508,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+3_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\3,TIFF,960,508,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\3,TIFF,960,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+4_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\4,TIFF,990,552,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+4_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\4,TIFF,990,552,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\4,TIFF,990,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+5_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\5,TIFF,950,550,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+5_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\5,TIFF,950,550,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\5,TIFF,950,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+6_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\6,TIFF,950,540,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+6_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\6,TIFF,950,540,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\6,TIFF,950,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+7_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\7,TIFF,980,530,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+7_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\7,TIFF,980,530,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\7,TIFF,980,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+8_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\8,TIFF,940,540,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+8_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\8,TIFF,940,540,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\8,TIFF,940,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+9_Averaged Image.tif,Sparsity_SDOCT_DATASET_2012\9,TIFF,960,510,Duke MSBTD Dataset (Read-Only),Original averaged reference (high-SNR) OCT B-scan,None,Yes (as source data),No
+9_Raw Image.tif,Sparsity_SDOCT_DATASET_2012\9,TIFF,960,510,Duke MSBTD Dataset (Read-Only),Original raw/test single-frame OCT B-scan,None,Yes (as source data),No
+S_MSBTD result.tif,Sparsity_SDOCT_DATASET_2012\9,TIFF,960,280,Duke MSBTD Dataset (Read-Only),Original MSBTD benchmark algorithm denoised result,None,Yes (as source data),No
+dataset_pair.png,figures,PNG,2970,1320,Script-generated Paper Figure,Dataset pair: Raw vs Averaged Reference B-scan,Figure 2 (figures/dataset_pair.png),Yes,No
+hard_soft_thresholding.png,figures,PNG,2520,1109,Script-generated Paper Figure,Mathematical functions for Hard and Soft thresholding,Figure 6 (figures/hard_soft_thresholding.png),Yes,No
+noise_models.png,figures,PNG,5370,1050,Script-generated Paper Figure,Synthetic noise models on reference OCT,Figure 3 (figures/noise_models.png),Yes,No
+demo_result.png,results\demo,PNG,3570,2770,Project Workspace,File: demo_result.png,None,No,No
+denoised.tif,results\demo,TIFF,970,520,Project Workspace,File: denoised.tif,None,No,No
+method_comparison.png,results\demo,PNG,5970,1040,Project Workspace,File: method_comparison.png,None,No,No
+residual.tif,results\demo,TIFF,970,520,Project Workspace,File: residual.tif,None,No,No
+wavelet_decomposition.png,results\demo,PNG,3570,3434,Project Workspace,File: wavelet_decomposition.png,None,No,No
+psnr_by_level_trackB.png,results\figures\analysis,PNG,582,450,Project Workspace,File: psnr_by_level_trackB.png,None,No,No
+psnr_by_mode_trackB.png,results\figures\analysis,PNG,582,450,Project Workspace,File: psnr_by_mode_trackB.png,None,No,No
+psnr_by_noisetype_trackB.png,results\figures\analysis,PNG,582,451,Project Workspace,File: psnr_by_noisetype_trackB.png,None,No,No
+psnr_by_strategy_trackB.png,results\figures\analysis,PNG,582,450,Project Workspace,File: psnr_by_strategy_trackB.png,None,No,No
+psnr_by_wavelet_trackB.png,results\figures\analysis,PNG,582,450,Project Workspace,File: psnr_by_wavelet_trackB.png,None,No,No
+psnr_trackA_vs_trackB.png,results\figures\analysis,PNG,595,450,Project Workspace,File: psnr_trackA_vs_trackB.png,None,No,No
+ssim_by_wavelet_trackB.png,results\figures\analysis,PNG,587,450,Project Workspace,File: ssim_by_wavelet_trackB.png,None,No,No
+ds10_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2801,Project Workspace,File: ds10_haar_L1_hard_visu.png,None,No,No
+ds10_haar_L2_hard_visu.png,results\figures\track_a,PNG,3570,2801,Project Workspace,File: ds10_haar_L2_hard_visu.png,None,No,No
+ds11_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2800,Project Workspace,File: ds11_haar_L1_hard_visu.png,None,No,No
+ds12_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2800,Project Workspace,File: ds12_haar_L1_hard_visu.png,None,No,No
+ds13_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2782,Project Workspace,File: ds13_haar_L1_hard_visu.png,None,No,No
+ds14_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2800,Project Workspace,File: ds14_haar_L1_hard_visu.png,None,No,No
+ds15_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2808,Project Workspace,File: ds15_haar_L1_hard_visu.png,None,No,No
+ds16_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2782,Project Workspace,File: ds16_haar_L1_hard_visu.png,None,No,No
+ds17_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2789,Project Workspace,File: ds17_haar_L1_hard_visu.png,None,No,No
+ds1_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2770,Project Workspace,File: ds1_haar_L1_hard_visu.png,None,No,No
+ds1_haar_L2_hard_visu.png,results\figures\track_a,PNG,3570,2770,Project Workspace,File: ds1_haar_L2_hard_visu.png,None,No,No
+ds2_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2776,Project Workspace,File: ds2_haar_L1_hard_visu.png,None,No,No
+ds3_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2762,Project Workspace,File: ds3_haar_L1_hard_visu.png,None,No,No
+ds4_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2796,Project Workspace,File: ds4_haar_L1_hard_visu.png,None,No,No
+ds5_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2821,Project Workspace,File: ds5_haar_L1_hard_visu.png,None,No,No
+ds5_haar_L2_hard_visu.png,results\figures\track_a,PNG,3570,2821,Project Workspace,File: ds5_haar_L2_hard_visu.png,None,No,No
+ds6_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2808,Project Workspace,File: ds6_haar_L1_hard_visu.png,None,No,No
+ds7_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2776,Project Workspace,File: ds7_haar_L1_hard_visu.png,None,No,No
+ds8_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2816,Project Workspace,File: ds8_haar_L1_hard_visu.png,None,No,No
+ds9_haar_L1_hard_visu.png,results\figures\track_a,PNG,3570,2764,Project Workspace,File: ds9_haar_L1_hard_visu.png,None,No,No
+ds1_gaussian_0.01.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_gaussian_0.01.png,None,No,No
+ds1_gaussian_0.03.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_gaussian_0.03.png,None,No,No
+ds1_gaussian_0.05.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_gaussian_0.05.png,None,No,No
+ds1_gaussian_0.1.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_gaussian_0.1.png,None,No,No
+ds1_poisson_1.0.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_poisson_1.0.png,None,No,No
+ds1_poisson_10.0.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_poisson_10.0.png,None,No,No
+ds1_poisson_100.0.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_poisson_100.0.png,None,No,No
+ds1_poisson_1000.0.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_poisson_1000.0.png,None,No,No
+ds1_salt_and_pepper_0.01.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_salt_and_pepper_0.01.png,None,No,No
+ds1_salt_and_pepper_0.03.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_salt_and_pepper_0.03.png,None,No,No
+ds1_salt_and_pepper_0.05.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_salt_and_pepper_0.05.png,None,No,No
+ds1_salt_and_pepper_0.1.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_salt_and_pepper_0.1.png,None,No,No
+ds1_speckle_0.01.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_speckle_0.01.png,None,No,No
+ds1_speckle_0.03.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_speckle_0.03.png,None,No,No
+ds1_speckle_0.05.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_speckle_0.05.png,None,No,No
+ds1_speckle_0.1.png,results\figures\track_b,PNG,3570,2770,Project Workspace,File: ds1_speckle_0.1.png,None,No,No
