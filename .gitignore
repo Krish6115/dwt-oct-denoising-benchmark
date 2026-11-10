@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+*.so
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large binary / data files (keep structure, not raw data)
+Sparsity_SDOCT_DATASET_2012/**/*.tif
+Sparsity_SDOCT_DATASET_2012/**/*.mat
+
+# Results (keep tables and figures, skip large CSVs)
+results/tables/full_track_a_results.csv
+results/tables/full_track_b_results.csv
+
+# Temp
+*.tmp
+*.bak
