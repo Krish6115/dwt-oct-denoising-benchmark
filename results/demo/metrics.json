@@ -1,0 +1,14 @@
+{
+  "MSE": 0.002589462455552131,
+  "PSNR": 25.8679038140791,
+  "SSIM": 0.4769761978522206,
+  "edge_preservation": 0.2638097766176391,
+  "CNR": 0.5697244635726078,
+  "ENL": 29.195468059245584,
+  "runtime_sec": 0.0918879508972168,
+  "wavelet": "db4",
+  "level": 3,
+  "threshold_mode": "soft",
+  "threshold_strategy": "bayes",
+  "dataset_id": 1
+}
