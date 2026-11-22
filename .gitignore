@@ -48,3 +48,9 @@ results/tables/full_track_b_results.csv
 # Temp
 *.tmp
 *.bak
+
+
+# Extra-database raw outputs and downloads (large, regenerable; see README)
+extra_datasets/
+results/extra_datasets/*.csv
+results/extra_datasets/**/*.csv
