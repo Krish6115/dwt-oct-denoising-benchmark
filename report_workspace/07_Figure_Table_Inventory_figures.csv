@@ -1,0 +1,25 @@
+id,file,type,source,placement,note
+F01,figures/overall_architecture.png,Conceptual diagram (script-drawn in generate_figures*.py? provenance to confirm),Paper Fig.1,Ch4 4.14 only as reference; redraw yourselves,Provenance vs instructor rule unresolved
+F02,figures/dataset_pair.png,Real data figure,scripts/generate_dataset_pair_figure.py,Ch4 4.1 (dataset organisation),Dataset 1 raw/reference; image content real
+F03,figures/noise_models.png,Real data + synthetic noise,scripts/generate_noise_models_figure.py,Ch4 4.3,Check that the parameters shown match YAML levels
+F04,figures/hard_soft_thresholding.png,Plot of formulas,scripts/generate_thresholding_figure.py,Ch4 4.8,Generated from src/thresholding.py
+F05,figures/track_a_track_b.png,Conceptual diagram (script-drawn),generate_figures_8_9.py,Ch4 4.2 - redraw yourselves,Provenance to confirm
+F06,figures/dataset_experimental_tracks.png,Conceptual diagram (script-drawn),generate_figures_8_9.py,Ch4 4.2 - redraw yourselves,Provenance to confirm
+F07,figures/cnr_roi.png,Mock ROI illustration,generate_figures.py create_figure_7_mock,Do NOT use as evidence of ROI placement,Boxes shown differ from the experiment ROIs; ENL label formula differs from code
+F08,results/demo/demo_result.png,Real run output (single demo),main.py --single,Ch7 qualitative example (state config),Name of dataset/config must be stated
+F09,results/demo/method_comparison.png,Real run output,main.py --single,Ch7 qualitative example,
+F10,results/demo/wavelet_decomposition.png,Real run output,main.py --single,Ch4 4.5,
+F11,"results/demo/denoised.tif, residual.tif",Real run output (images),main.py --single,Appendix,
+F12,results/figures/analysis/psnr_by_level_trackB.png,Plot from CSV,src/visualization.py / analyze_results,Ch7 7.5 (check how aggregated),Aggregation unit unknown - recompute from A02 before using
+F13,results/figures/analysis/psnr_by_mode_trackB.png,Plot from CSV,same,Ch7,same
+F14,results/figures/analysis/psnr_by_noisetype_trackB.png,Plot from CSV,same,Ch7 7.10,same
+F15,results/figures/analysis/psnr_by_strategy_trackB.png,Plot from CSV,same,Ch7 7.9,same
+F16,results/figures/analysis/psnr_by_wavelet_trackB.png,Plot from CSV,same,Ch7 7.6,same
+F17,results/figures/analysis/psnr_trackA_vs_trackB.png,Plot from CSV,same,Ch7,same
+F18,results/figures/analysis/ssim_by_wavelet_trackB.png,Plot from CSV,same,Ch7 7.6,same
+F19,results/figures/track_a/ds*_haar_L1_hard_visu.png (17) + ds1/5/10 L2 (3),Real result panels (20 files),experiment_runner,Appendix / one example in Ch7,"All haar hard visu: they show one configuration, not the best"
+F20,results/figures/track_b/ds1_<noise>_<level>.png (16),Real result panels,experiment_runner,Ch7 7.5 example (dataset 1 only),
+F21,P_code_Final_Code for publication/ (MATLAB GUI),Original dataset software (not our UI),Duke/Hunan MSBTD authors,Ch3 3.1 as existing approach only; do not call it our UI,Any screenshot must be labelled as the original software
+F-new,(to be made by you) ROI overlay on a real image,Placeholder,-,Ch4 4.12 / Ch7 7.13,D6
+F-new,(to be made by you) metric-vs-level plots from A02 tables,Placeholder,-,Ch7,Draw with your own plotting code
+F-new,(to be provided) screenshots / presentation material,Placeholder,-,Appendix,None supplied

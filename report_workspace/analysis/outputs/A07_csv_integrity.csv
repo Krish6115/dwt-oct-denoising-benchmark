@@ -1,0 +1,18 @@
+track,check,value
+track_a,rows,4964
+track_a,"duplicate (dataset,noise,level,config,method) keys",0
+track_a,rows with non-empty 'error',0
+track_a,NaN in PSNR/SSIM/MSE/CNR/ENL/edge,0
+track_a,inf values in metrics,0
+track_a,distinct datasets,17
+track_a,rows per dataset (min..max),292..292
+track_a,level values present (DWT rows),"[1, 2, 3, 4]"
+track_b,rows,40256
+track_b,"duplicate (dataset,noise,level,config,method) keys",0
+track_b,rows with non-empty 'error',0
+track_b,NaN in PSNR/SSIM/MSE/CNR/ENL/edge,0
+track_b,inf values in metrics,0
+track_b,distinct datasets,17
+track_b,rows per dataset (min..max),2368..2368
+track_b,level values present (DWT rows),"[1, 2, 3, 4]"
+both,"(dataset, wavelet) pairs where requested level 4 would be capped",0

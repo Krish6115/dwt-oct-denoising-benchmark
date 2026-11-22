@@ -1,0 +1,14 @@
+item,from_YAML_experiment_config,observed_in_CSV,equal,note
+n_dwt_param_combinations,144,,,
+homomorphic_modes,2,,,
+n_baseline_filters,4,,,
+noise_conditions,16,,,
+trackA_dwt,4896,4896,True,
+trackA_baseline,68,68,True,
+trackA_total,4964,4964,True,
+trackB_dwt,39168,39168,True,
+trackB_baseline,1088,1088,True,
+trackB_total,40256,40256,True,
+all_total,45220,45220,True,
+paper Fig.5 'configurations/dataset' Track A,144,144,True,paper counts 144 = 6x4x2x3 only; actual Track A has 144 x 2 homomorphic modes = 288 DWT runs + 4 baseline runs per dataset (=292)
+paper Fig.5 'configurations/dataset' Track B,2304,2304,True,"paper counts 16 x 144 = 2,304 DWT runs; actual Track B has 2,304 DWT + 16 x 4 = 64 baseline runs = 2,368 per dataset (Track B has no homomorphic runs)"

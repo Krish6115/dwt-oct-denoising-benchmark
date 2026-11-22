@@ -1,0 +1,24 @@
+file,role,dataset_folder,variable,shape,dtype,min,max
+1/1_MSBTD result.mat,main,1,DA,"(520, 970)",uint8,0.0,218.0
+1/Distant/1/1_MSBTD_result.mat,Distant,1,DA,"(562, 1000)",uint8,28.0,211.0
+1/Distant/2/D_2MSBTD_result.mat,Distant,1,DA,"(562, 1000)",uint8,27.0,214.0
+1/Distant/3/3_MSBTD_result.mat,Distant,1,DA,"(562, 1000)",uint8,28.0,223.0
+1/Distant/4/4_MSBTD_result.mat,Distant,1,DA,"(562, 1000)",uint8,27.0,231.0
+1/Unregistered/1/V_1_MSBTD result.mat,Unregistered,1,DA,"(520, 970)",uint8,0.0,218.0
+10/R_10_MSBTD result_result.mat,main,10,DA,"(540, 960)",uint8,0.0,249.0
+11/R_11_MSBTD result_result.mat,main,11,DA,"(550, 980)",uint8,21.0,252.0
+12/R_12_MSBTD result_result.mat,main,12,DA,"(550, 980)",uint8,26.0,252.0
+13/R_13_MSBTD result_result.mat,main,13,DA,"(530, 970)",uint8,25.0,251.0
+14/R_14_MSBTD result_result.mat,main,14,DA,"(550, 980)",uint8,3.0,249.0
+15/R_15_MSBTD result_result.mat,main,15,DA,"(540, 950)",uint8,27.0,250.0
+16/R_16_MSBTD result_result.mat,main,16,DA,"(530, 970)",uint8,30.0,249.0
+17/R_17_MSBTD result_result.mat,main,17,DA,"(530, 960)",uint8,20.0,238.0
+2/R_2_MSBTD result.mat,main,2,DA,"(530, 980)",uint8,0.0,237.0
+2/Unregistered/2/visual_2_MSBTD result.mat,Unregistered,2,DA,"(562, 1000)",uint8,30.0,236.0
+3/R_3_MSBTD result.mat,main,3,DA,"(508, 960)",uint8,30.0,216.0
+4/4_MSBTD result.mat,main,4,DA,"(552, 990)",uint8,20.0,234.0
+5/5_MSBTD result.mat,main,5,DA,"(550, 950)",uint8,0.0,228.0
+6/6_MSBTD result_result.mat,main,6,DA,"(540, 950)",uint8,0.0,227.0
+7/7_MSBTD result_result.mat,main,7,DA,"(530, 980)",uint8,27.0,205.0
+8/8_MSBTD result_result.mat,main,8,DA,"(540, 940)",uint8,22.0,226.0
+9/R_9_MSBTD result_result.mat,main,9,DA,"(510, 960)",uint8,18.0,236.0

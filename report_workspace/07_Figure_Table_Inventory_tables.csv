@@ -1,0 +1,23 @@
+key,title,source,placement
+counts,Experiment counts: YAML vs CSV vs paper,A07_count_reconciliation.csv,Ch4 4.13 / Ch5 5.6
+noisy_A,"Track A noisy-input baseline (raw image vs averaged reference), 17 datasets",A01_trackA_noisy_input_per_dataset.csv / _summary.csv,Ch7 7.2
+methods_A,"Track A: noisy input vs fixed filters vs DWT selection protocols (standard branch, mean ± SD across 17 datasets)",A03_trackA_protocol_summary.csv,Ch7 7.3
+paired_A,Track A paired differences across datasets (x minus y),A03_trackA_paired_differences.csv,Ch7 7.3
+A_wavelet,"Track A standard DWT by wavelet family (per-dataset mean over the other factors, then mean ± SD across 17 datasets)",A02_trackA_factor_tables.csv,Ch7 7.6
+A_level,"Track A standard DWT by decomposition level (per-dataset mean over the other factors, then mean ± SD across 17 datasets)",A02_trackA_factor_tables.csv,Ch7 7.7
+A_threshold_mode,"Track A standard DWT by thresholding mode (per-dataset mean over the other factors, then mean ± SD across 17 datasets)",A02_trackA_factor_tables.csv,Ch7 7.8
+A_threshold_strategy,"Track A standard DWT by threshold-selection method (per-dataset mean over the other factors, then mean ± SD across 17 datasets)",A02_trackA_factor_tables.csv,Ch7 7.9
+A_homo,"Track A standard vs homomorphic DWT (mean over all 144 configs per dataset, then mean ± SD across datasets)",A02_trackA_factor_tables.csv,Ch7 7.11
+hom_diag,Homomorphic branch: pipeline PSNR and DIAGNOSTIC variants (4 configs x 17 datasets; means),A05_homomorphic_diagnostics.csv / _summary.csv,Ch7 7.11 (diagnostic - label as such)
+hom_csv,"Homomorphic minus standard, all 144 configs x 17 datasets (stored CSV)",A05_homomorphic_vs_standard_from_csv.csv,Ch7 7.11
+roi,CNR/ENL region audit across 17 datasets (fixed boxes: signal rows 156:364 cols 192:776; background rows 10:78 cols 192:776),A06_roi_boxes_and_stats.csv,Ch4 4.12 / Ch7 7.13
+roi_corr,"How CNR / ENL move with other metrics across the 144 standard Track A configs (Spearman, per dataset, then mean)",A06_metric_correlations.csv,Ch7 7.13
+msbtd,Pre-computed original MSBTD outputs vs others (same 17 datasets; mean ± SD),A04_msbtd_vs_others_summary.csv,Ch7 7.12
+B_cond,Track B per noise condition: noisy input vs best fixed filter vs best fixed DWT config (means over 17 datasets),"A03_trackB_protocol_summary.csv, A02_trackB_config_means.csv",Ch7 7.5
+B_factors,"Track B factor effects by noise type (mean over noise levels and other factors per dataset, then mean ± SD across datasets)",A02_trackB_factor_tables.csv,Ch7 7.10 / Appendix
+best_vs_mean,Single best value vs dataset-mean performance (Track A),"A02_best_value_reproduction.csv, A03_trackA_protocol_summary.csv",Ch7 7.4
+integrity,Result-file integrity checks,A07_csv_integrity.csv,Ch6 6.6
+repro,Recompute spot-check (project code re-run on randomly sampled stored rows),A08_reproducibility_summary.csv,Ch6 / Ch5 5.7
+runtime,Recorded per-evaluation runtime (runtime_sec in the CSVs; machine specs not recorded),A07_runtime_summary.csv,Ch3 3.6 / Ch5 5.5
+dims,Image sizes (from loader),A01_trackA_noisy_input_per_dataset.csv,Ch4 4.1
+roi_peak,Brightest 5%-height band of the reference (column span of the signal box) and its overlap with the two boxes,A06_row_band_profile.csv,Appendix (ROI audit)

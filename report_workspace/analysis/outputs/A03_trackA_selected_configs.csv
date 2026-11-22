@@ -1,0 +1,137 @@
+protocol,dataset_id,config
+oracle_PSNR,1,sym8/4/soft/sure
+oracle_PSNR,2,sym8/4/hard/sure
+oracle_PSNR,3,sym4/4/soft/sure
+oracle_PSNR,4,db8/4/soft/sure
+oracle_PSNR,5,sym8/4/soft/sure
+oracle_PSNR,6,sym4/4/soft/sure
+oracle_PSNR,7,db4/4/soft/sure
+oracle_PSNR,8,db4/4/soft/sure
+oracle_PSNR,9,db8/4/soft/sure
+oracle_PSNR,10,sym4/4/soft/sure
+oracle_PSNR,11,sym4/4/soft/sure
+oracle_PSNR,12,sym8/4/soft/sure
+oracle_PSNR,13,db8/4/soft/sure
+oracle_PSNR,14,sym4/4/hard/sure
+oracle_PSNR,15,sym8/4/hard/visu
+oracle_PSNR,16,db2/4/hard/visu
+oracle_PSNR,17,sym8/4/soft/sure
+oracle_SSIM,1,sym8/4/soft/sure
+oracle_SSIM,2,sym4/4/hard/sure
+oracle_SSIM,3,sym8/4/soft/sure
+oracle_SSIM,4,db8/4/soft/sure
+oracle_SSIM,5,sym8/4/soft/sure
+oracle_SSIM,6,sym4/4/soft/sure
+oracle_SSIM,7,sym8/4/soft/sure
+oracle_SSIM,8,sym8/4/soft/sure
+oracle_SSIM,9,sym8/4/soft/sure
+oracle_SSIM,10,sym8/4/soft/sure
+oracle_SSIM,11,sym8/4/soft/sure
+oracle_SSIM,12,sym8/4/soft/sure
+oracle_SSIM,13,sym4/4/soft/sure
+oracle_SSIM,14,sym4/4/hard/visu
+oracle_SSIM,15,sym8/4/hard/visu
+oracle_SSIM,16,sym8/4/soft/sure
+oracle_SSIM,17,sym4/4/hard/visu
+fixed_PSNR,1,sym8/4/soft/sure
+fixed_PSNR,2,sym8/4/soft/sure
+fixed_PSNR,3,sym8/4/soft/sure
+fixed_PSNR,4,sym8/4/soft/sure
+fixed_PSNR,5,sym8/4/soft/sure
+fixed_PSNR,6,sym8/4/soft/sure
+fixed_PSNR,7,sym8/4/soft/sure
+fixed_PSNR,8,sym8/4/soft/sure
+fixed_PSNR,9,sym8/4/soft/sure
+fixed_PSNR,10,sym8/4/soft/sure
+fixed_PSNR,11,sym8/4/soft/sure
+fixed_PSNR,12,sym8/4/soft/sure
+fixed_PSNR,13,sym8/4/soft/sure
+fixed_PSNR,14,sym8/4/soft/sure
+fixed_PSNR,15,sym8/4/soft/sure
+fixed_PSNR,16,sym8/4/soft/sure
+fixed_PSNR,17,sym8/4/soft/sure
+fixed_SSIM,1,sym8/4/soft/sure
+fixed_SSIM,2,sym8/4/soft/sure
+fixed_SSIM,3,sym8/4/soft/sure
+fixed_SSIM,4,sym8/4/soft/sure
+fixed_SSIM,5,sym8/4/soft/sure
+fixed_SSIM,6,sym8/4/soft/sure
+fixed_SSIM,7,sym8/4/soft/sure
+fixed_SSIM,8,sym8/4/soft/sure
+fixed_SSIM,9,sym8/4/soft/sure
+fixed_SSIM,10,sym8/4/soft/sure
+fixed_SSIM,11,sym8/4/soft/sure
+fixed_SSIM,12,sym8/4/soft/sure
+fixed_SSIM,13,sym8/4/soft/sure
+fixed_SSIM,14,sym8/4/soft/sure
+fixed_SSIM,15,sym8/4/soft/sure
+fixed_SSIM,16,sym8/4/soft/sure
+fixed_SSIM,17,sym8/4/soft/sure
+LOO_PSNR,1,sym8/4/soft/sure
+LOO_PSNR,2,sym8/4/soft/sure
+LOO_PSNR,3,sym8/4/soft/sure
+LOO_PSNR,4,sym8/4/soft/sure
+LOO_PSNR,5,sym8/4/soft/sure
+LOO_PSNR,6,sym8/4/soft/sure
+LOO_PSNR,7,sym8/4/soft/sure
+LOO_PSNR,8,sym8/4/soft/sure
+LOO_PSNR,9,sym8/4/soft/sure
+LOO_PSNR,10,sym8/4/soft/sure
+LOO_PSNR,11,sym8/4/soft/sure
+LOO_PSNR,12,sym8/4/soft/sure
+LOO_PSNR,13,sym8/4/soft/sure
+LOO_PSNR,14,sym8/4/soft/sure
+LOO_PSNR,15,sym8/4/soft/sure
+LOO_PSNR,16,sym8/4/soft/sure
+LOO_PSNR,17,sym8/4/soft/sure
+LOO_SSIM,1,sym8/4/soft/sure
+LOO_SSIM,2,sym8/4/soft/sure
+LOO_SSIM,3,sym8/4/soft/sure
+LOO_SSIM,4,sym8/4/soft/sure
+LOO_SSIM,5,sym8/4/soft/sure
+LOO_SSIM,6,sym8/4/soft/sure
+LOO_SSIM,7,sym8/4/soft/sure
+LOO_SSIM,8,sym8/4/soft/sure
+LOO_SSIM,9,sym8/4/soft/sure
+LOO_SSIM,10,sym8/4/soft/sure
+LOO_SSIM,11,sym8/4/soft/sure
+LOO_SSIM,12,sym8/4/soft/sure
+LOO_SSIM,13,sym8/4/soft/sure
+LOO_SSIM,14,sym8/4/soft/sure
+LOO_SSIM,15,sym8/4/soft/sure
+LOO_SSIM,16,sym8/4/soft/sure
+LOO_SSIM,17,sym8/4/soft/sure
+default_db4_L3_soft_bayes,1,db4/3/soft/bayes
+default_db4_L3_soft_bayes,2,db4/3/soft/bayes
+default_db4_L3_soft_bayes,3,db4/3/soft/bayes
+default_db4_L3_soft_bayes,4,db4/3/soft/bayes
+default_db4_L3_soft_bayes,5,db4/3/soft/bayes
+default_db4_L3_soft_bayes,6,db4/3/soft/bayes
+default_db4_L3_soft_bayes,7,db4/3/soft/bayes
+default_db4_L3_soft_bayes,8,db4/3/soft/bayes
+default_db4_L3_soft_bayes,9,db4/3/soft/bayes
+default_db4_L3_soft_bayes,10,db4/3/soft/bayes
+default_db4_L3_soft_bayes,11,db4/3/soft/bayes
+default_db4_L3_soft_bayes,12,db4/3/soft/bayes
+default_db4_L3_soft_bayes,13,db4/3/soft/bayes
+default_db4_L3_soft_bayes,14,db4/3/soft/bayes
+default_db4_L3_soft_bayes,15,db4/3/soft/bayes
+default_db4_L3_soft_bayes,16,db4/3/soft/bayes
+default_db4_L3_soft_bayes,17,db4/3/soft/bayes
+mean_all_144,1,all 144
+mean_all_144,2,all 144
+mean_all_144,3,all 144
+mean_all_144,4,all 144
+mean_all_144,5,all 144
+mean_all_144,6,all 144
+mean_all_144,7,all 144
+mean_all_144,8,all 144
+mean_all_144,9,all 144
+mean_all_144,10,all 144
+mean_all_144,11,all 144
+mean_all_144,12,all 144
+mean_all_144,13,all 144
+mean_all_144,14,all 144
+mean_all_144,15,all 144
+mean_all_144,16,all 144
+mean_all_144,17,all 144

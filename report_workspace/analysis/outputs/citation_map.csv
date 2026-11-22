@@ -1,0 +1,58 @@
+page,section,ref,context
+1,I. I NTRODUCTION,1,"al tissue. OCT is increasingly being used in ophthalmic imaging, especially when assessing retinal morphology [1]. The use of spectral-dom"
+1,I. I NTRODUCTION,2,changes in retinal morphology provide valuable information for both diagnosis and quantitative image analysis [2] [4]. Even with high spatial
+1,I. I NTRODUCTION,4,changes in retinal morphology provide valuable information for both diagnosis and quantitative image analysis [2] [4]. Even with high spatial
+1,I. I NTRODUCTION,3,"igh spatial resolution of the images, OCT imaging is still susceptible to noise and image quality degradation [3]. In this context, speckl"
+1,I. I NTRODUCTION,7,"f the prominent features of coherent imaging, resulting from interference of the backscattered optical signal [7]. As such, speckle reduce"
+1,I. I NTRODUCTION,1,"image contrast and hides fine anatomical structures, which makes visualization and further analysis difficult [1] [8]. However, excessive deno"
+1,I. I NTRODUCTION,8,"image contrast and hides fine anatomical structures, which makes visualization and further analysis difficult [1] [8]. However, excessive deno"
+1,I. I NTRODUCTION,6,"alysis difficult [1] [8]. However, excessive denoising might result in loss of high frequency image structure [6]. Therefore, denoising of"
+1,I. I NTRODUCTION,9,"erefore, denoising of OCT images should balance between noise removal and retention of structural information [9]. Several approaches have"
+1,I. I NTRODUCTION,3,"umetric methods, transform-domain techniques, and more recently, deep-learning and self-supervised approaches [3]. Multi-frame averaging c"
+1,I. I NTRODUCTION,5,"and it can be sensitive to motion and registration errors, making perfectly paired data difficult to acquire [5] [12]. Sparse and multiscale a"
+1,I. I NTRODUCTION,12,"and it can be sensitive to motion and registration errors, making perfectly paired data difficult to acquire [5] [12]. Sparse and multiscale a"
+1,I. I NTRODUCTION,1,"sing (MSBTD) method, have shown the potential to utilise highSNR OCT references for computational restoration [1]. More recent works have"
+1,I. I NTRODUCTION,8,"for computational restoration [1]. More recent works have investigated multiscale BM4D , waveletbased methods [8], convolutional networks"
+1,I. I NTRODUCTION,8,"n [1]. More recent works have investigated multiscale BM4D , waveletbased methods [8], convolutional networks [8], blind-spot selfsupervis"
+1,I. I NTRODUCTION,5,"ated multiscale BM4D , waveletbased methods [8], convolutional networks [8], blind-spot selfsupervised models [5], transformers [6] [12],"
+1,I. I NTRODUCTION,6,"4D , waveletbased methods [8], convolutional networks [8], blind-spot selfsupervised models [5], transformers [6] [12], and diffusionbased meth"
+1,I. I NTRODUCTION,12,"4D , waveletbased methods [8], convolutional networks [8], blind-spot selfsupervised models [5], transformers [6] [12], and diffusionbased meth"
+1,I. I NTRODUCTION,10,"utional networks [8], blind-spot selfsupervised models [5], transformers [6] [12], and diffusionbased methods [10] to enhance OCT restorati"
+1,I. I NTRODUCTION,5,oration. Wavelet based denoising provides an interpretable transform domain framework to address this problem [5] [10]. The 2-D DWT decomposes
+1,I. I NTRODUCTION,10,oration. Wavelet based denoising provides an interpretable transform domain framework to address this problem [5] [10]. The 2-D DWT decomposes
+1,I. I NTRODUCTION,2,"ifferent spatial scales, effectively isolating the structural background from noiseheavy high-frequency edges [2] [8]. Then noise can be reduc"
+1,I. I NTRODUCTION,8,"ifferent spatial scales, effectively isolating the structural background from noiseheavy high-frequency edges [2] [8]. Then noise can be reduc"
+1,I. I NTRODUCTION,8,"wavelet basis selection, the decomposition level, the thresholding mode and the threshold selection strategy [8]. The most recent OCT wor"
+1,I. I NTRODUCTION,6,"ased architectures, indicating that multiscale frequency analysis is still relevant for OCT image restoration [6] [10] [11]. The Duke MSBTD dataset"
+1,I. I NTRODUCTION,10,"ased architectures, indicating that multiscale frequency analysis is still relevant for OCT image restoration [6] [10] [11]. The Duke MSBTD dataset"
+1,I. I NTRODUCTION,11,"ased architectures, indicating that multiscale frequency analysis is still relevant for OCT image restoration [6] [10] [11]. The Duke MSBTD dataset"
+1,I. I NTRODUCTION,1,[10] [11]. The Duke MSBTD dataset is used to systematically evaluate 2-D DWT based OCT denoising in this work [1] [6]. The study investigates
+1,I. I NTRODUCTION,6,[10] [11]. The Duke MSBTD dataset is used to systematically evaluate 2-D DWT based OCT denoising in this work [1] [6]. The study investigates
+2,I. I NTRODUCTION,7,"oise, recognizing that the underlying physical noise distribution fundamentally dictates restoration efficacy [7]. The denoising performan"
+2,I. I NTRODUCTION,1,"d by MSE, PSNR, SSIM, CNR and ENL to assess both noise suppression and preservation of structural information [1] [3] [9]. The objective is to dev"
+2,I. I NTRODUCTION,3,"d by MSE, PSNR, SSIM, CNR and ENL to assess both noise suppression and preservation of structural information [1] [3] [9]. The objective is to dev"
+2,I. I NTRODUCTION,9,"d by MSE, PSNR, SSIM, CNR and ENL to assess both noise suppression and preservation of structural information [1] [3] [9]. The objective is to dev"
+2,I. I NTRODUCTION,8,t and reproducible baseline to understand the effect of classical wavelet parameters on OCT image restoration [8] [10] [12]. II. L ITERATURE S URVEY
+2,I. I NTRODUCTION,10,t and reproducible baseline to understand the effect of classical wavelet parameters on OCT image restoration [8] [10] [12]. II. L ITERATURE S URVEY
+2,I. I NTRODUCTION,12,t and reproducible baseline to understand the effect of classical wavelet parameters on OCT image restoration [8] [10] [12]. II. L ITERATURE S URVEY
+2,II. L ITERATURE S URVEY,1,of classical wavelet parameters on OCT image restoration [8] [10] [12]. II. L ITERATURE S URVEY Abbasi et al. [1] proposed a mixed multisc
+2,II. L ITERATURE S URVEY,2,presented. The problem of inner retinal cyst segmentation in noisy OCT imagery was handled by Darooei et al. [2] using a Dual Tree Comple
+2,II. L ITERATURE S URVEY,3,"A thorough systematic review of deep-learning-based OCT denoising methodologies was performed by Ahmed et al. [3], who carefully reviewed"
+2,II. L ITERATURE S URVEY,4,ying a need for rigorous benchmarked studies with common datasets and evaluation metrics. Jovanov and Philips [4] proposed an iterative 3D
+2,II. L ITERATURE S URVEY,5,"rcome the practical challenge of obtaining perfectly registered and noise-free OCT reference scans, Ge et al. [5] proposed a self-supervis"
+2,II. L ITERATURE S URVEY,6,"ior can be directly related to explicitly defined wavelet coefficients and thresholding parameters. Lu et al. [6] proposed the PSCAT, a li"
+2,II. L ITERATURE S URVEY,7,cit frequency-aware processing remains critical for preserving high-frequency structural details. Yang et al. [7] explored the physics of
+2,II. L ITERATURE S URVEY,8,e interplay of these different controlled noise distributions with classical 2D wavelet parameters. Li et al. [8] proposed a hybrid restor
+3,II. L ITERATURE S URVEY,9,"he baseline denoising ability of the classical 2-D DWT itself under different parameter settings. Zhao et al. [9] proposed MFFA-GAN, a gen"
+3,II. L ITERATURE S URVEY,10,complexity of adversarial generative architectures and still relies on the training distribution. Yang et al. [10] proposed a time-step enc
+3,II. L ITERATURE S URVEY,11,"quency-aware restoration, its iterative generation process requires high computational overhead. Zhang et al. [11] proposed FEN2N, a freque"
+3,II. L ITERATURE S URVEY,12,lassical 2D DWT parameter choices is not investigated on standard clinical retinal SD-OCT data. Bepery et al. [12] presented a BanglaOCT202
+3,III. M ETHODOLOGY,1,"elet basis, decomposition level, thresholding mode, and threshold-selection strategy on OCT image restoration [1] [11]. Two experimental tracks"
+3,III. M ETHODOLOGY,11,"elet basis, decomposition level, thresholding mode, and threshold-selection strategy on OCT image restoration [1] [11]. Two experimental tracks"
+3,III. M ETHODOLOGY,6,"are treated as noisy observations and the corresponding averaged images are used as high-SNR reference images [6]. In Track B, controlled"
+3,III. M ETHODOLOGY,7,ed synthetic noise is introduced into the averaged reference images before performing wavelet-based denoising [7]. The overall processing
+5,III. M ETHODOLOGY,7,ted in the experimental pipeline . All experiments use the same parameterization for reproducibility purposes [7]. 4) Salt-and-Pepper Nois
+6,III. M ETHODOLOGY,8,e detail coefficients is mainly due to noise that can have a strong effect on the high frequency coefficients [8]. For the multi-level dec
+8,IV. M ATERIALS,12,"nd, the averaged image is much clearer and has less noise because it’s made by combining many images together [12] . This makes it really u"
+8,IV. M ATERIALS,5,"l have some noise, errors from lining up the images, and other issues that happen during the scanning process [5] [6]. Therefore, the averaged"
+8,IV. M ATERIALS,6,"l have some noise, errors from lining up the images, and other issues that happen during the scanning process [5] [6]. Therefore, the averaged"

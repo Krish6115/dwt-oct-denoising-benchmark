@@ -1,0 +1,11 @@
+track,metric,recomputed_value,recomputed_dataset,recomputed_cfg,stored_value,stored_dataset,matches_stored
+track_a,PSNR,30.36278689977712,7,db4/L4/soft/sure/homo=False/real_oct/nan,30.36278689977712,7,True
+track_a,SSIM,0.7782621746481918,8,sym8/L4/soft/sure/homo=False/real_oct/nan,0.7782621746481918,8,True
+track_a,MSE,0.0009198591019371,7,db4/L4/soft/sure/homo=False/real_oct/nan,0.0009198591019371,7,True
+track_a,CNR,1.4982668358542104,13,haar/L4/soft/visu/homo=False/real_oct/nan,1.4982668358542104,13,True
+track_a,ENL,37.99869618841995,1,db2/L4/soft/visu/homo=False/real_oct/nan,37.99869618841995,1,True
+track_b,PSNR,42.30241649002785,8,db8/L4/soft/bayes/homo=False/gaussian/0.01,42.30241649002785,8,True
+track_b,SSIM,0.9591856846943516,8,db8/L4/soft/bayes/homo=False/gaussian/0.01,0.9591856846943516,8,True
+track_b,MSE,5.885161036410316e-05,8,db8/L4/soft/bayes/homo=False/gaussian/0.01,5.885161036410316e-05,8,True
+track_b,CNR,1.5690281395597152,13,haar/L4/soft/visu/homo=False/poisson/10.0,1.5690281395597152,13,True
+track_b,ENL,53.60481836769444,1,db8/L4/soft/visu/homo=False/salt_and_pepper/0.1,53.60481836769444,1,True

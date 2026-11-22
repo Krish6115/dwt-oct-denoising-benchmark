@@ -1,0 +1,21 @@
+n,paper_entry,status,finding_or_action,cited_in_text
+1,"Abbasi et al., Comput. Biol. Med. 155:106658 (2023)",VERIFIED (publisher/index record),Matches paper entry.,True
+2,"Darooei et al., Photonics 10(1):11 (2023)",VERIFIED,Matches.,True
+3,"Ahmed et al., J. Imaging 10(4):86 (2024)",VERIFIED (bibliographic data only),Bibliographic data match. Survey content claims in the paper (e.g. number of studies reviewed) NOT checked against the full text.,True
+4,"Jovanov & Philips, Opt. Express 32(6):10302-10316 (2024)",VERIFIED,Matches.,True
+5,"Ge, Yu, Yuan, Fan, Chen, et al., Biomed. Signal Process. Control 97:106682 (2024)",AUTHOR LIST ERROR,"Record lists: Chenkun Ge, Xiaojun Yu, Miao Yuan, Boning Su, Jinna Chen, Perry Ping Shum, Jianhua Mo, Linbo Liu. Paper has 'Z. Fan, M. Chen' - not supported by the record. Correct before reuse.",True
+6,"Yao et al., PSCAT, Biomed. Opt. Express 15(5):2958-2976 (2024)",VERIFIED,"Authors Bin Yao, Lujia Jin, Jia-Kui Hu, Yuzhao Liu, Yuepeng Yan, Qing Li, Yan-Ye Lu. In-text p2 says 'Lu et al. [6]' -> should be 'Yao et al.' (Lu is the LAST author).",True
+7,"Yang et al., Photonics 11(6):569 (2024)",VERIFIED,Matches.,True
+8,"Li et al., Appl. Sci. 15(12):6557 (2025)",VERIFIED,Matches.,True
+9,"Qian & Meng, Appl. Sci. 15(12):6697 (2025)",VERIFIED,In-text p3 says 'Zhao et al. [9]' -> should be 'Qian and Meng [9]'.,True
+10,"Yang et al., Biomed. Opt. Express 16(11):4571-4587 (2025)",VERIFIED,Matches.,True
+11,"Zhang et al., Biosensors 16(3):177 (2026)",VERIFIED,Matches.,True
+12,"Bepery et al., Diagnostics 16(3):420 (2026)",VERIFIED,Matches.,True
+13,"Wei et al., J. Mod. Opt. 70(2):124-141 (2023)",PARTLY CHECKED,A title record was found only through search results; authors/volume/pages/DOI not read from a publisher page. Verify manually. Also NEVER CITED in the text.,False
+14,"Fang et al., Heliyon 9(7):e17735 (2023)",PARTLY CHECKED,As [13]. NEVER CITED.,False
+15,"Schottenhamml et al., SSN2V, Sci. Rep. 13:10382 (2023)",PARTLY CHECKED,As [13]. NEVER CITED.,False
+16,"Ge et al., Self2Self, Biomed. Opt. Express 15(2):1233-1252 (2024)",PARTLY CHECKED,Author list matches the record found; journal/volume/pages not confirmed. NEVER CITED.,False
+17,"Juneja et al., Comput. Electr. Eng. 108:108708 (2023)",PARTLY CHECKED,As [13]. NEVER CITED.,False
+18,"Wu, Gao, Bian, Opt. Lett. 48(19):4945-4948 (2023)",PARTLY CHECKED,As [13]. NEVER CITED.,False
+19,"Li et al., Biomed. Signal Process. Control 113:108916 (2026)",NOT FOUND,No record found by search. Verify the entry exists before citing. NEVER CITED.,False
+20,"Chen et al., PSB-DSN, Biomed. Opt. Express 17(2):734-754 (2026)",NOT FOUND,No record found by search. Verify the entry exists before citing. NEVER CITED.,False
