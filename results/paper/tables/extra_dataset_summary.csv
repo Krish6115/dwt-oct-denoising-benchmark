@@ -1,0 +1,3 @@
+dataset,images,groups,height_min,height_max,width_min,width_max,labels
+Srinivasan 2014,585,45,496,496,512,1024,"AMD 195, DME 195, NORMAL 195"
+OCTDL,820,820,199,710,553,1163,"AMD 420, NO 110, DME 107, ERM 71, VID 51, RVO 50, RAO 11"

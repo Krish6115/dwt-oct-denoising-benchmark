@@ -1,0 +1,13 @@
+noise,dataset,margin_dB,family,baseline
+gaussian,duke2012,0.6836247274114626,sym8,gaussian_filter(sigma=1.0)
+gaussian,srinivasan2014,2.82487294965604,sym8,median_filter(size=3)
+gaussian,octdl,1.2238220057339504,sym8,gaussian_filter(sigma=1.0)
+speckle,duke2012,-0.23637105178465845,sym8,gaussian_filter(sigma=2.0)
+speckle,srinivasan2014,-1.0892385164755254,sym8,median_filter(size=3)
+speckle,octdl,-1.0579988245727492,sym8,gaussian_filter(sigma=1.0)
+poisson,duke2012,1.2589356086846202,sym8,gaussian_filter(sigma=2.0)
+poisson,srinivasan2014,1.4061602952819285,db8,gaussian_filter(sigma=1.0)
+poisson,octdl,0.26065608843883226,db8,gaussian_filter(sigma=1.0)
+salt_and_pepper,duke2012,-5.419231582759679,db8,median_filter(size=3)
+salt_and_pepper,srinivasan2014,-7.848145904527893,db8,median_filter(size=3)
+salt_and_pepper,octdl,-5.2326610392948325,db8,median_filter(size=3)

@@ -1,0 +1,1522 @@
+{
+ "srinivasan2014_n_rows_sym8": 288405,
+ "octdl_n_rows_sym8": 404260,
+ "summary": [
+  {
+   "dataset": "Srinivasan 2014",
+   "images": 585,
+   "groups": 45,
+   "height_min": 496.0,
+   "height_max": 496.0,
+   "width_min": 512.0,
+   "width_max": 1024.0,
+   "labels": "AMD 195, DME 195, NORMAL 195"
+  },
+  {
+   "dataset": "OCTDL",
+   "images": 820,
+   "groups": 820,
+   "height_min": 199.0,
+   "height_max": 710.0,
+   "width_min": 553.0,
+   "width_max": 1163.0,
+   "labels": "AMD 420, NO 110, DME 107, ERM 71, VID 51, RVO 50, RAO 11"
+  }
+ ],
+ "t1": [
+  {
+   "dataset": "duke2012",
+   "noise": "gaussian",
+   "noisy_PSNR": 29.14,
+   "noisy_SSIM": 0.567,
+   "filter": "gaussian_filter(sigma=1.0)",
+   "filter_PSNR": 32.926,
+   "filter_PSNR_sd": 0.846,
+   "filter_SSIM": 0.72,
+   "sym8_cfg": "sym8|4|soft|bayes",
+   "sym8_PSNR": 33.61,
+   "sym8_PSNR_sd": 1.145,
+   "sym8_SSIM": 0.738,
+   "db8_cfg": "db8|4|soft|bayes",
+   "db8_PSNR": 33.589,
+   "db8_PSNR_sd": 1.144,
+   "db8_SSIM": 0.738
+  },
+  {
+   "dataset": "duke2012",
+   "noise": "speckle",
+   "noisy_PSNR": 24.187,
+   "noisy_SSIM": 0.422,
+   "filter": "gaussian_filter(sigma=2.0)",
+   "filter_PSNR": 32.115,
+   "filter_PSNR_sd": 1.103,
+   "filter_SSIM": 0.709,
+   "sym8_cfg": "sym8|3|soft|sure",
+   "sym8_PSNR": 31.879,
+   "sym8_PSNR_sd": 1.06,
+   "sym8_SSIM": 0.695,
+   "db8_cfg": "db8|3|soft|sure",
+   "db8_PSNR": 31.811,
+   "db8_PSNR_sd": 1.072,
+   "db8_SSIM": 0.694
+  },
+  {
+   "dataset": "duke2012",
+   "noise": "poisson",
+   "noisy_PSNR": 20.676,
+   "noisy_SSIM": 0.343,
+   "filter": "gaussian_filter(sigma=2.0)",
+   "filter_PSNR": 28.888,
+   "filter_PSNR_sd": 0.925,
+   "filter_SSIM": 0.598,
+   "sym8_cfg": "sym8|4|soft|bayes",
+   "sym8_PSNR": 30.147,
+   "sym8_PSNR_sd": 1.011,
+   "sym8_SSIM": 0.694,
+   "db8_cfg": "db8|4|soft|bayes",
+   "db8_PSNR": 30.12,
+   "db8_PSNR_sd": 1.009,
+   "db8_SSIM": 0.693
+  },
+  {
+   "dataset": "duke2012",
+   "noise": "salt_and_pepper",
+   "noisy_PSNR": 19.754,
+   "noisy_SSIM": 0.382,
+   "filter": "median_filter(size=3)",
+   "filter_PSNR": 34.304,
+   "filter_PSNR_sd": 1.431,
+   "filter_SSIM": 0.765,
+   "sym8_cfg": "sym8|4|soft|visu",
+   "sym8_PSNR": 27.771,
+   "sym8_PSNR_sd": 0.51,
+   "sym8_SSIM": 0.557,
+   "db8_cfg": "db8|4|soft|visu",
+   "db8_PSNR": 28.885,
+   "db8_PSNR_sd": 0.588,
+   "db8_SSIM": 0.614
+  },
+  {
+   "dataset": "srinivasan2014",
+   "noise": "gaussian",
+   "noisy_PSNR": 29.755,
+   "noisy_SSIM": 0.668,
+   "filter": "median_filter(size=3)",
+   "filter_PSNR": 30.119,
+   "filter_PSNR_sd": 1.759,
+   "filter_SSIM": 0.728,
+   "sym8_cfg": "sym8|4|soft|bayes",
+   "sym8_PSNR": 32.944,
+   "sym8_PSNR_sd": 0.86,
+   "sym8_SSIM": 0.805,
+   "db8_cfg": "db8|4|soft|bayes",
+   "db8_PSNR": 32.862,
+   "db8_PSNR_sd": 0.891,
+   "db8_SSIM": 0.805
+  },
+  {
+   "dataset": "srinivasan2014",
+   "noise": "speckle",
+   "noisy_PSNR": 26.048,
+   "noisy_SSIM": 0.759,
+   "filter": "median_filter(size=3)",
+   "filter_PSNR": 29.15,
+   "filter_PSNR_sd": 1.792,
+   "filter_SSIM": 0.76,
+   "sym8_cfg": "sym8|1|soft|visu",
+   "sym8_PSNR": 28.061,
+   "sym8_PSNR_sd": 1.748,
+   "sym8_SSIM": 0.781,
+   "db8_cfg": "db8|1|soft|visu",
+   "db8_PSNR": 27.979,
+   "db8_PSNR_sd": 1.739,
+   "db8_SSIM": 0.78
+  },
+  {
+   "dataset": "srinivasan2014",
+   "noise": "poisson",
+   "noisy_PSNR": 22.95,
+   "noisy_SSIM": 0.496,
+   "filter": "gaussian_filter(sigma=1.0)",
+   "filter_PSNR": 24.947,
+   "filter_PSNR_sd": 1.199,
+   "filter_SSIM": 0.621,
+   "sym8_cfg": "sym8|4|soft|bayes",
+   "sym8_PSNR": 26.009,
+   "sym8_PSNR_sd": 0.555,
+   "sym8_SSIM": 0.591,
+   "db8_cfg": "db8|4|soft|bayes",
+   "db8_PSNR": 26.354,
+   "db8_PSNR_sd": 0.684,
+   "db8_SSIM": 0.603
+  },
+  {
+   "dataset": "srinivasan2014",
+   "noise": "salt_and_pepper",
+   "noisy_PSNR": 18.59,
+   "noisy_SSIM": 0.479,
+   "filter": "median_filter(size=3)",
+   "filter_PSNR": 31.739,
+   "filter_PSNR_sd": 2.282,
+   "filter_SSIM": 0.844,
+   "sym8_cfg": "sym8|3|soft|visu",
+   "sym8_PSNR": 23.222,
+   "sym8_PSNR_sd": 0.258,
+   "sym8_SSIM": 0.456,
+   "db8_cfg": "db8|3|soft|visu",
+   "db8_PSNR": 23.891,
+   "db8_PSNR_sd": 0.373,
+   "db8_SSIM": 0.484
+  },
+  {
+   "dataset": "octdl",
+   "noise": "gaussian",
+   "noisy_PSNR": 29.378,
+   "noisy_SSIM": 0.683,
+   "filter": "gaussian_filter(sigma=1.0)",
+   "filter_PSNR": 29.44,
+   "filter_PSNR_sd": 2.272,
+   "filter_SSIM": 0.679,
+   "sym8_cfg": "sym8|4|soft|bayes",
+   "sym8_PSNR": 30.664,
+   "sym8_PSNR_sd": 2.696,
+   "sym8_SSIM": 0.699,
+   "db8_cfg": "db8|4|soft|bayes",
+   "db8_PSNR": 30.607,
+   "db8_PSNR_sd": 2.709,
+   "db8_SSIM": 0.697
+  },
+  {
+   "dataset": "octdl",
+   "noise": "speckle",
+   "noisy_PSNR": 25.304,
+   "noisy_SSIM": 0.717,
+   "filter": "gaussian_filter(sigma=1.0)",
+   "filter_PSNR": 29.035,
+   "filter_PSNR_sd": 2.097,
+   "filter_SSIM": 0.692,
+   "sym8_cfg": "sym8|2|soft|sure",
+   "sym8_PSNR": 27.977,
+   "sym8_PSNR_sd": 2.024,
+   "sym8_SSIM": 0.604,
+   "db8_cfg": "db8|2|soft|sure",
+   "db8_PSNR": 27.937,
+   "db8_PSNR_sd": 2.017,
+   "db8_SSIM": 0.603
+  },
+  {
+   "dataset": "octdl",
+   "noise": "poisson",
+   "noisy_PSNR": 21.96,
+   "noisy_SSIM": 0.475,
+   "filter": "gaussian_filter(sigma=1.0)",
+   "filter_PSNR": 25.815,
+   "filter_PSNR_sd": 1.574,
+   "filter_SSIM": 0.532,
+   "sym8_cfg": "sym8|4|hard|visu",
+   "sym8_PSNR": 25.762,
+   "sym8_PSNR_sd": 1.791,
+   "sym8_SSIM": 0.524,
+   "db8_cfg": "db8|4|soft|bayes",
+   "db8_PSNR": 26.076,
+   "db8_PSNR_sd": 1.527,
+   "db8_SSIM": 0.556
+  },
+  {
+   "dataset": "octdl",
+   "noise": "salt_and_pepper",
+   "noisy_PSNR": 19.071,
+   "noisy_SSIM": 0.487,
+   "filter": "median_filter(size=3)",
+   "filter_PSNR": 30.353,
+   "filter_PSNR_sd": 3.229,
+   "filter_SSIM": 0.698,
+   "sym8_cfg": "sym8|3|soft|visu",
+   "sym8_PSNR": 24.527,
+   "sym8_PSNR_sd": 0.843,
+   "sym8_SSIM": 0.442,
+   "db8_cfg": "db8|3|soft|visu",
+   "db8_PSNR": 25.121,
+   "db8_PSNR_sd": 1.021,
+   "db8_SSIM": 0.469
+  }
+ ],
+ "best_cfg_all_families_duke2012": {
+  "cfg": "db8|4|soft|sure",
+  "PSNR": 30.43971957737934
+ },
+ "best_cfg_all_families_srinivasan2014": {
+  "cfg": "db8|4|soft|bayes",
+  "PSNR": 26.429687170265268
+ },
+ "best_cfg_all_families_octdl": {
+  "cfg": "db8|2|soft|sure",
+  "PSNR": 26.516127803420744
+ },
+ "t2": [
+  {
+   "dataset": "duke2012",
+   "metric": "PSNR",
+   "wavelet": "haar",
+   "mean": 26.9898,
+   "sd": 0.498,
+   "n_groups": 17,
+   "cfg": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "PSNR",
+   "wavelet": "db2",
+   "mean": 27.7561,
+   "sd": 0.5545,
+   "n_groups": 17,
+   "cfg": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "PSNR",
+   "wavelet": "db4",
+   "mean": 27.9928,
+   "sd": 0.5655,
+   "n_groups": 17,
+   "cfg": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "PSNR",
+   "wavelet": "db8",
+   "mean": 28.347,
+   "sd": 0.5927,
+   "n_groups": 17,
+   "cfg": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "PSNR",
+   "wavelet": "sym4",
+   "mean": 27.9642,
+   "sd": 0.566,
+   "n_groups": 17,
+   "cfg": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "PSNR",
+   "wavelet": "sym8",
+   "mean": 28.1367,
+   "sd": 0.5799,
+   "n_groups": 17,
+   "cfg": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "SSIM",
+   "wavelet": "haar",
+   "mean": 0.5309,
+   "sd": 0.0221,
+   "n_groups": 17,
+   "cfg": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "SSIM",
+   "wavelet": "db2",
+   "mean": 0.554,
+   "sd": 0.0242,
+   "n_groups": 17,
+   "cfg": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "SSIM",
+   "wavelet": "db4",
+   "mean": 0.5636,
+   "sd": 0.0244,
+   "n_groups": 17,
+   "cfg": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "SSIM",
+   "wavelet": "db8",
+   "mean": 0.5742,
+   "sd": 0.0257,
+   "n_groups": 17,
+   "cfg": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "SSIM",
+   "wavelet": "sym4",
+   "mean": 0.5616,
+   "sd": 0.0246,
+   "n_groups": 17,
+   "cfg": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "SSIM",
+   "wavelet": "sym8",
+   "mean": 0.5677,
+   "sd": 0.0252,
+   "n_groups": 17,
+   "cfg": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "haar",
+   "mean": 28.4683,
+   "sd": 0.5896,
+   "n_groups": 17,
+   "cfg": "haar|3|soft|sure"
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "db2",
+   "mean": 29.5727,
+   "sd": 0.7237,
+   "n_groups": 17,
+   "cfg": "db2|4|soft|sure"
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "db4",
+   "mean": 30.0156,
+   "sd": 0.7551,
+   "n_groups": 17,
+   "cfg": "db4|4|soft|sure"
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "db8",
+   "mean": 30.4397,
+   "sd": 0.8268,
+   "n_groups": 17,
+   "cfg": "db8|4|soft|sure"
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "sym4",
+   "mean": 29.9399,
+   "sd": 0.744,
+   "n_groups": 17,
+   "cfg": "sym4|4|soft|sure"
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "sym8",
+   "mean": 30.1948,
+   "sd": 0.7794,
+   "n_groups": 17,
+   "cfg": "sym8|4|soft|sure"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "PSNR",
+   "wavelet": "haar",
+   "mean": 24.5811,
+   "sd": 0.9309,
+   "n_groups": 45,
+   "cfg": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "PSNR",
+   "wavelet": "db2",
+   "mean": 25.2508,
+   "sd": 0.9519,
+   "n_groups": 45,
+   "cfg": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "PSNR",
+   "wavelet": "db4",
+   "mean": 25.4665,
+   "sd": 0.9513,
+   "n_groups": 45,
+   "cfg": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "PSNR",
+   "wavelet": "db8",
+   "mean": 25.7416,
+   "sd": 0.9857,
+   "n_groups": 45,
+   "cfg": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "PSNR",
+   "wavelet": "sym4",
+   "mean": 25.4603,
+   "sd": 0.9508,
+   "n_groups": 45,
+   "cfg": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "PSNR",
+   "wavelet": "sym8",
+   "mean": 25.6153,
+   "sd": 0.9641,
+   "n_groups": 45,
+   "cfg": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "SSIM",
+   "wavelet": "haar",
+   "mean": 0.576,
+   "sd": 0.0243,
+   "n_groups": 45,
+   "cfg": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "SSIM",
+   "wavelet": "db2",
+   "mean": 0.5964,
+   "sd": 0.0248,
+   "n_groups": 45,
+   "cfg": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "SSIM",
+   "wavelet": "db4",
+   "mean": 0.6064,
+   "sd": 0.0223,
+   "n_groups": 45,
+   "cfg": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "SSIM",
+   "wavelet": "db8",
+   "mean": 0.6128,
+   "sd": 0.023,
+   "n_groups": 45,
+   "cfg": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "SSIM",
+   "wavelet": "sym4",
+   "mean": 0.604,
+   "sd": 0.0226,
+   "n_groups": 45,
+   "cfg": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "SSIM",
+   "wavelet": "sym8",
+   "mean": 0.6086,
+   "sd": 0.022,
+   "n_groups": 45,
+   "cfg": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "haar",
+   "mean": 25.6105,
+   "sd": 0.603,
+   "n_groups": 45,
+   "cfg": "haar|4|soft|bayes"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "db2",
+   "mean": 25.9733,
+   "sd": 0.5974,
+   "n_groups": 45,
+   "cfg": "db2|4|soft|bayes"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "db4",
+   "mean": 26.1129,
+   "sd": 0.5903,
+   "n_groups": 45,
+   "cfg": "db4|4|soft|bayes"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "db8",
+   "mean": 26.4297,
+   "sd": 0.6011,
+   "n_groups": 45,
+   "cfg": "db8|4|soft|bayes"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "sym4",
+   "mean": 26.1246,
+   "sd": 0.5656,
+   "n_groups": 45,
+   "cfg": "sym4|4|soft|bayes"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "sym8",
+   "mean": 26.2388,
+   "sd": 0.5623,
+   "n_groups": 45,
+   "cfg": "sym8|4|soft|bayes"
+  },
+  {
+   "dataset": "octdl",
+   "metric": "PSNR",
+   "wavelet": "haar",
+   "mean": 24.1765,
+   "sd": 1.0831,
+   "n_groups": 150,
+   "cfg": NaN
+  },
+  {
+   "dataset": "octdl",
+   "metric": "PSNR",
+   "wavelet": "db2",
+   "mean": 25.009,
+   "sd": 1.1709,
+   "n_groups": 150,
+   "cfg": NaN
+  },
+  {
+   "dataset": "octdl",
+   "metric": "PSNR",
+   "wavelet": "db4",
+   "mean": 25.2469,
+   "sd": 1.196,
+   "n_groups": 150,
+   "cfg": NaN
+  },
+  {
+   "dataset": "octdl",
+   "metric": "PSNR",
+   "wavelet": "db8",
+   "mean": 25.5374,
+   "sd": 1.2612,
+   "n_groups": 150,
+   "cfg": NaN
+  },
+  {
+   "dataset": "octdl",
+   "metric": "PSNR",
+   "wavelet": "sym4",
+   "mean": 25.218,
+   "sd": 1.2086,
+   "n_groups": 150,
+   "cfg": NaN
+  },
+  {
+   "dataset": "octdl",
+   "metric": "PSNR",
+   "wavelet": "sym8",
+   "mean": 25.3677,
+   "sd": 1.2323,
+   "n_groups": 150,
+   "cfg": NaN
+  },
+  {
+   "dataset": "octdl",
+   "metric": "SSIM",
+   "wavelet": "haar",
+   "mean": 0.5095,
+   "sd": 0.0678,
+   "n_groups": 150,
+   "cfg": NaN
+  },
+  {
+   "dataset": "octdl",
+   "metric": "SSIM",
+   "wavelet": "db2",
+   "mean": 0.5282,
+   "sd": 0.0724,
+   "n_groups": 150,
+   "cfg": NaN
+  },
+  {
+   "dataset": "octdl",
+   "metric": "SSIM",
+   "wavelet": "db4",
+   "mean": 0.537,
+   "sd": 0.0726,
+   "n_groups": 150,
+   "cfg": NaN
+  },
+  {
+   "dataset": "octdl",
+   "metric": "SSIM",
+   "wavelet": "db8",
+   "mean": 0.5421,
+   "sd": 0.0765,
+   "n_groups": 150,
+   "cfg": NaN
+  },
+  {
+   "dataset": "octdl",
+   "metric": "SSIM",
+   "wavelet": "sym4",
+   "mean": 0.5343,
+   "sd": 0.0735,
+   "n_groups": 150,
+   "cfg": NaN
+  },
+  {
+   "dataset": "octdl",
+   "metric": "SSIM",
+   "wavelet": "sym8",
+   "mean": 0.5383,
+   "sd": 0.0745,
+   "n_groups": 150,
+   "cfg": NaN
+  },
+  {
+   "dataset": "octdl",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "haar",
+   "mean": 24.8985,
+   "sd": 1.1314,
+   "n_groups": 150,
+   "cfg": "haar|4|soft|bayes"
+  },
+  {
+   "dataset": "octdl",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "db2",
+   "mean": 25.9056,
+   "sd": 1.4761,
+   "n_groups": 150,
+   "cfg": "db2|2|soft|sure"
+  },
+  {
+   "dataset": "octdl",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "db4",
+   "mean": 26.2558,
+   "sd": 1.5673,
+   "n_groups": 150,
+   "cfg": "db4|2|soft|sure"
+  },
+  {
+   "dataset": "octdl",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "db8",
+   "mean": 26.5161,
+   "sd": 1.6903,
+   "n_groups": 150,
+   "cfg": "db8|2|soft|sure"
+  },
+  {
+   "dataset": "octdl",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "sym4",
+   "mean": 26.1929,
+   "sd": 1.5654,
+   "n_groups": 150,
+   "cfg": "sym4|2|soft|sure"
+  },
+  {
+   "dataset": "octdl",
+   "metric": "bestfixed_PSNR",
+   "wavelet": "sym8",
+   "mean": 26.3795,
+   "sd": 1.6339,
+   "n_groups": 150,
+   "cfg": "sym8|2|soft|sure"
+  }
+ ],
+ "subset_representativeness": {
+  "srinivasan2014": {
+   "sym8_all_PSNR": 25.646065377502868,
+   "sym8_subset_PSNR": 25.615290181958986,
+   "subset_groups": 45
+  },
+  "octdl": {
+   "sym8_all_PSNR": 25.4423483146919,
+   "sym8_subset_PSNR": 25.3676961262281,
+   "subset_groups": 150
+  }
+ },
+ "t3": [
+  {
+   "dataset": "duke2012",
+   "metric": "PSNR",
+   "noise": "all",
+   "a": 28.1367,
+   "b": 28.347,
+   "diff": 0.2103,
+   "diff_sd": 0.0234,
+   "wins": 17,
+   "n": 17
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "SSIM",
+   "noise": "all",
+   "a": 0.5677,
+   "b": 0.5742,
+   "diff": 0.0065,
+   "diff_sd": 0.0008,
+   "wins": 17,
+   "n": 17
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "PSNR",
+   "noise": "gaussian",
+   "a": 32.2583,
+   "b": 32.2318,
+   "diff": -0.0265,
+   "diff_sd": 0.0184,
+   "wins": 3,
+   "n": 17
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "PSNR",
+   "noise": "speckle",
+   "a": 29.6683,
+   "b": 29.6254,
+   "diff": -0.043,
+   "diff_sd": 0.0364,
+   "wins": 2,
+   "n": 17
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "PSNR",
+   "noise": "poisson",
+   "a": 27.6148,
+   "b": 27.596,
+   "diff": -0.0188,
+   "diff_sd": 0.0307,
+   "wins": 4,
+   "n": 17
+  },
+  {
+   "dataset": "duke2012",
+   "metric": "PSNR",
+   "noise": "salt_and_pepper",
+   "a": 23.0052,
+   "b": 23.9349,
+   "diff": 0.9297,
+   "diff_sd": 0.0475,
+   "wins": 17,
+   "n": 17
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "PSNR",
+   "noise": "all",
+   "a": 25.6461,
+   "b": 25.7706,
+   "diff": 0.1245,
+   "diff_sd": 0.0217,
+   "wins": 45,
+   "n": 45
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "SSIM",
+   "noise": "all",
+   "a": 0.6092,
+   "b": 0.6134,
+   "diff": 0.0041,
+   "diff_sd": 0.0012,
+   "wins": 45,
+   "n": 45
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "PSNR",
+   "noise": "gaussian",
+   "a": 30.3136,
+   "b": 30.181,
+   "diff": -0.1325,
+   "diff_sd": 0.0187,
+   "wins": 0,
+   "n": 45
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "PSNR",
+   "noise": "speckle",
+   "a": 26.7694,
+   "b": 26.7278,
+   "diff": -0.0416,
+   "diff_sd": 0.0076,
+   "wins": 0,
+   "n": 45
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "PSNR",
+   "noise": "poisson",
+   "a": 25.1006,
+   "b": 25.1501,
+   "diff": 0.0495,
+   "diff_sd": 0.0522,
+   "wins": 34,
+   "n": 45
+  },
+  {
+   "dataset": "srinivasan2014",
+   "metric": "PSNR",
+   "noise": "salt_and_pepper",
+   "a": 20.4007,
+   "b": 21.0235,
+   "diff": 0.6228,
+   "diff_sd": 0.0426,
+   "wins": 45,
+   "n": 45
+  },
+  {
+   "dataset": "octdl",
+   "metric": "PSNR",
+   "noise": "all",
+   "a": 25.4423,
+   "b": 25.611,
+   "diff": 0.1687,
+   "diff_sd": 0.0382,
+   "wins": 816,
+   "n": 820
+  },
+  {
+   "dataset": "octdl",
+   "metric": "SSIM",
+   "noise": "all",
+   "a": 0.5457,
+   "b": 0.5496,
+   "diff": 0.004,
+   "diff_sd": 0.0022,
+   "wins": 770,
+   "n": 820
+  },
+  {
+   "dataset": "octdl",
+   "metric": "PSNR",
+   "noise": "gaussian",
+   "a": 28.9864,
+   "b": 28.9309,
+   "diff": -0.0556,
+   "diff_sd": 0.0365,
+   "wins": 8,
+   "n": 820
+  },
+  {
+   "dataset": "octdl",
+   "metric": "PSNR",
+   "noise": "speckle",
+   "a": 26.6814,
+   "b": 26.6685,
+   "diff": -0.0129,
+   "diff_sd": 0.0248,
+   "wins": 214,
+   "n": 820
+  },
+  {
+   "dataset": "octdl",
+   "metric": "PSNR",
+   "noise": "poisson",
+   "a": 24.7392,
+   "b": 24.8162,
+   "diff": 0.077,
+   "diff_sd": 0.0543,
+   "wins": 773,
+   "n": 820
+  },
+  {
+   "dataset": "octdl",
+   "metric": "PSNR",
+   "noise": "salt_and_pepper",
+   "a": 21.3624,
+   "b": 22.0285,
+   "diff": 0.6661,
+   "diff_sd": 0.1003,
+   "wins": 820,
+   "n": 820
+  }
+ ],
+ "srinivasan2014_fixed_cfg_trackB": "sym8|4|soft|bayes",
+ "octdl_fixed_cfg_trackB": "sym8|2|soft|sure",
+ "t4": [
+  {
+   "dataset": "srinivasan2014",
+   "method": "Noisy input",
+   "CNR": 0.996,
+   "CNR_sd": 0.871,
+   "ENL": 2.233,
+   "ENL_sd": 0.563
+  },
+  {
+   "dataset": "srinivasan2014",
+   "method": "gaussian_filter(sigma=1.0)",
+   "CNR": 1.055,
+   "CNR_sd": 0.939,
+   "ENL": 2.424,
+   "ENL_sd": 0.656
+  },
+  {
+   "dataset": "srinivasan2014",
+   "method": "gaussian_filter(sigma=2.0)",
+   "CNR": 1.099,
+   "CNR_sd": 0.995,
+   "ENL": 2.611,
+   "ENL_sd": 0.754
+  },
+  {
+   "dataset": "srinivasan2014",
+   "method": "median_filter(size=3)",
+   "CNR": 1.027,
+   "CNR_sd": 0.919,
+   "ENL": 2.42,
+   "ENL_sd": 0.651
+  },
+  {
+   "dataset": "srinivasan2014",
+   "method": "median_filter(size=5)",
+   "CNR": 1.056,
+   "CNR_sd": 0.973,
+   "ENL": 2.598,
+   "ENL_sd": 0.754
+  },
+  {
+   "dataset": "srinivasan2014",
+   "method": "sym8 best fixed (sym8|4|soft|bayes)",
+   "CNR": 0.998,
+   "CNR_sd": 0.873,
+   "ENL": 2.243,
+   "ENL_sd": 0.568
+  },
+  {
+   "dataset": "srinivasan2014",
+   "method": "db8 (same cfg)",
+   "CNR": 0.999,
+   "CNR_sd": 0.874,
+   "ENL": 2.245,
+   "ENL_sd": 0.569
+  },
+  {
+   "dataset": "srinivasan2014",
+   "method": "sym8, mean of 24 configs",
+   "CNR": 1.008,
+   "CNR_sd": 0.884,
+   "ENL": 2.282,
+   "ENL_sd": 0.59
+  },
+  {
+   "dataset": "octdl",
+   "method": "Noisy input",
+   "CNR": 1.302,
+   "CNR_sd": 0.354,
+   "ENL": 3.544,
+   "ENL_sd": 1.891
+  },
+  {
+   "dataset": "octdl",
+   "method": "gaussian_filter(sigma=1.0)",
+   "CNR": 1.378,
+   "CNR_sd": 0.384,
+   "ENL": 3.91,
+   "ENL_sd": 2.209
+  },
+  {
+   "dataset": "octdl",
+   "method": "gaussian_filter(sigma=2.0)",
+   "CNR": 1.434,
+   "CNR_sd": 0.408,
+   "ENL": 4.239,
+   "ENL_sd": 2.487
+  },
+  {
+   "dataset": "octdl",
+   "method": "median_filter(size=3)",
+   "CNR": 1.358,
+   "CNR_sd": 0.377,
+   "ENL": 3.788,
+   "ENL_sd": 2.127
+  },
+  {
+   "dataset": "octdl",
+   "method": "median_filter(size=5)",
+   "CNR": 1.386,
+   "CNR_sd": 0.39,
+   "ENL": 3.949,
+   "ENL_sd": 2.286
+  },
+  {
+   "dataset": "octdl",
+   "method": "sym8 best fixed (sym8|2|soft|sure)",
+   "CNR": 1.358,
+   "CNR_sd": 0.376,
+   "ENL": 3.791,
+   "ENL_sd": 2.12
+  },
+  {
+   "dataset": "octdl",
+   "method": "db8 (same cfg)",
+   "CNR": 1.359,
+   "CNR_sd": 0.376,
+   "ENL": 3.794,
+   "ENL_sd": 2.121
+  },
+  {
+   "dataset": "octdl",
+   "method": "sym8, mean of 24 configs",
+   "CNR": 1.343,
+   "CNR_sd": 0.369,
+   "ENL": 3.719,
+   "ENL_sd": 2.043
+  }
+ ],
+ "t5": [
+  {
+   "dataset": "duke2012",
+   "level": 1,
+   "PSNR": 26.398,
+   "sd": 0.43,
+   "noise": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "level": 2,
+   "PSNR": 28.224,
+   "sd": 0.556,
+   "noise": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "level": 3,
+   "PSNR": 28.914,
+   "sd": 0.661,
+   "noise": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "level": 4,
+   "PSNR": 29.01,
+   "sd": 0.704,
+   "noise": NaN
+  },
+  {
+   "dataset": "duke2012",
+   "level": 1,
+   "PSNR": 31.082,
+   "sd": 0.68,
+   "noise": "gaussian"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 2,
+   "PSNR": 32.452,
+   "sd": 0.877,
+   "noise": "gaussian"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 3,
+   "PSNR": 32.777,
+   "sd": 0.967,
+   "noise": "gaussian"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 4,
+   "PSNR": 32.723,
+   "sd": 0.978,
+   "noise": "gaussian"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 1,
+   "PSNR": 28.009,
+   "sd": 0.819,
+   "noise": "speckle"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 2,
+   "PSNR": 29.937,
+   "sd": 0.937,
+   "noise": "speckle"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 3,
+   "PSNR": 30.387,
+   "sd": 1.021,
+   "noise": "speckle"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 4,
+   "PSNR": 30.341,
+   "sd": 1.038,
+   "noise": "speckle"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 1,
+   "PSNR": 24.695,
+   "sd": 0.517,
+   "noise": "poisson"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 2,
+   "PSNR": 27.449,
+   "sd": 0.653,
+   "noise": "poisson"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 3,
+   "PSNR": 28.957,
+   "sd": 0.844,
+   "noise": "poisson"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 4,
+   "PSNR": 29.358,
+   "sd": 0.972,
+   "noise": "poisson"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 1,
+   "PSNR": 21.808,
+   "sd": 0.204,
+   "noise": "salt_and_pepper"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 2,
+   "PSNR": 23.059,
+   "sd": 0.28,
+   "noise": "salt_and_pepper"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 3,
+   "PSNR": 23.534,
+   "sd": 0.309,
+   "noise": "salt_and_pepper"
+  },
+  {
+   "dataset": "duke2012",
+   "level": 4,
+   "PSNR": 23.62,
+   "sd": 0.312,
+   "noise": "salt_and_pepper"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 1,
+   "PSNR": 25.697,
+   "sd": 0.835,
+   "noise": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 2,
+   "PSNR": 25.723,
+   "sd": 0.963,
+   "noise": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 3,
+   "PSNR": 25.617,
+   "sd": 0.984,
+   "noise": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 4,
+   "PSNR": 25.547,
+   "sd": 0.985,
+   "noise": NaN
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 1,
+   "PSNR": 30.868,
+   "sd": 1.085,
+   "noise": "gaussian"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 2,
+   "PSNR": 30.402,
+   "sd": 1.347,
+   "noise": "gaussian"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 3,
+   "PSNR": 30.058,
+   "sd": 1.36,
+   "noise": "gaussian"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 4,
+   "PSNR": 29.927,
+   "sd": 1.352,
+   "noise": "gaussian"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 1,
+   "PSNR": 27.116,
+   "sd": 1.411,
+   "noise": "speckle"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 2,
+   "PSNR": 26.817,
+   "sd": 1.479,
+   "noise": "speckle"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 3,
+   "PSNR": 26.611,
+   "sd": 1.496,
+   "noise": "speckle"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 4,
+   "PSNR": 26.534,
+   "sd": 1.501,
+   "noise": "speckle"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 1,
+   "PSNR": 24.896,
+   "sd": 1.106,
+   "noise": "poisson"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 2,
+   "PSNR": 25.203,
+   "sd": 1.205,
+   "noise": "poisson"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 3,
+   "PSNR": 25.19,
+   "sd": 1.218,
+   "noise": "poisson"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 4,
+   "PSNR": 25.113,
+   "sd": 1.214,
+   "noise": "poisson"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 1,
+   "PSNR": 19.909,
+   "sd": 0.151,
+   "noise": "salt_and_pepper"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 2,
+   "PSNR": 20.471,
+   "sd": 0.126,
+   "noise": "salt_and_pepper"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 3,
+   "PSNR": 20.608,
+   "sd": 0.117,
+   "noise": "salt_and_pepper"
+  },
+  {
+   "dataset": "srinivasan2014",
+   "level": 4,
+   "PSNR": 20.616,
+   "sd": 0.114,
+   "noise": "salt_and_pepper"
+  },
+  {
+   "dataset": "octdl",
+   "level": 1,
+   "PSNR": 25.082,
+   "sd": 1.013,
+   "noise": NaN
+  },
+  {
+   "dataset": "octdl",
+   "level": 2,
+   "PSNR": 25.57,
+   "sd": 1.24,
+   "noise": NaN
+  },
+  {
+   "dataset": "octdl",
+   "level": 3,
+   "PSNR": 25.599,
+   "sd": 1.276,
+   "noise": NaN
+  },
+  {
+   "dataset": "octdl",
+   "level": 4,
+   "PSNR": 25.539,
+   "sd": 1.268,
+   "noise": NaN
+  },
+  {
+   "dataset": "octdl",
+   "level": 1,
+   "PSNR": 29.175,
+   "sd": 1.992,
+   "noise": "gaussian"
+  },
+  {
+   "dataset": "octdl",
+   "level": 2,
+   "PSNR": 29.136,
+   "sd": 2.318,
+   "noise": "gaussian"
+  },
+  {
+   "dataset": "octdl",
+   "level": 3,
+   "PSNR": 28.89,
+   "sd": 2.315,
+   "noise": "gaussian"
+  },
+  {
+   "dataset": "octdl",
+   "level": 4,
+   "PSNR": 28.768,
+   "sd": 2.301,
+   "noise": "gaussian"
+  },
+  {
+   "dataset": "octdl",
+   "level": 1,
+   "PSNR": 26.687,
+   "sd": 1.077,
+   "noise": "speckle"
+  },
+  {
+   "dataset": "octdl",
+   "level": 2,
+   "PSNR": 26.824,
+   "sd": 1.273,
+   "noise": "speckle"
+  },
+  {
+   "dataset": "octdl",
+   "level": 3,
+   "PSNR": 26.661,
+   "sd": 1.304,
+   "noise": "speckle"
+  },
+  {
+   "dataset": "octdl",
+   "level": 4,
+   "PSNR": 26.588,
+   "sd": 1.304,
+   "noise": "speckle"
+  },
+  {
+   "dataset": "octdl",
+   "level": 1,
+   "PSNR": 23.773,
+   "sd": 1.198,
+   "noise": "poisson"
+  },
+  {
+   "dataset": "octdl",
+   "level": 2,
+   "PSNR": 24.855,
+   "sd": 1.417,
+   "noise": "poisson"
+  },
+  {
+   "dataset": "octdl",
+   "level": 3,
+   "PSNR": 25.193,
+   "sd": 1.483,
+   "noise": "poisson"
+  },
+  {
+   "dataset": "octdl",
+   "level": 4,
+   "PSNR": 25.17,
+   "sd": 1.465,
+   "noise": "poisson"
+  },
+  {
+   "dataset": "octdl",
+   "level": 1,
+   "PSNR": 20.694,
+   "sd": 0.394,
+   "noise": "salt_and_pepper"
+  },
+  {
+   "dataset": "octdl",
+   "level": 2,
+   "PSNR": 21.466,
+   "sd": 0.482,
+   "noise": "salt_and_pepper"
+  },
+  {
+   "dataset": "octdl",
+   "level": 3,
+   "PSNR": 21.651,
+   "sd": 0.501,
+   "noise": "salt_and_pepper"
+  },
+  {
+   "dataset": "octdl",
+   "level": 4,
+   "PSNR": 21.628,
+   "sd": 0.475,
+   "noise": "salt_and_pepper"
+  }
+ ],
+ "evaluation_counts": {
+  "srinivasan2014": {
+   "rows_sym8_all": 288405,
+   "rows_db8_all": 288405,
+   "rows_sub150": 379950
+  },
+  "octdl": {
+   "rows_sym8_all": 404260,
+   "rows_db8_all": 404260,
+   "rows_sub150": 379950
+  }
+ }
+}
