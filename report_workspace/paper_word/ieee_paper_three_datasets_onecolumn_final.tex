@@ -1,0 +1,1817 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{mathptmx}
+\linespread{1.15}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+% ============================================================
+% PACKAGES
+% ============================================================
+\usepackage{float}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{tikz}
+
+\usetikzlibrary{positioning, fit, backgrounds, arrows.meta, shapes.geometric, calc}
+\usepackage{placeins}
+% one-column helper: shrink a box to the line width only when it is wider than the line
+\newcommand{\fitwidth}{\ifdim\width>\linewidth\linewidth\else\width\fi}
+
+% Loosen float placement restrictions so figures don't get pushed to the end
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.80}
+\renewcommand{\dblfloatpagefraction}{0.80}
+\renewcommand{\dbltopfraction}{0.95}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{4}
+\setcounter{totalnumber}{8}
+\setcounter{dbltopnumber}{4}
+\raggedbottom
+% ============================================================
+% FIGURE PATH
+% ============================================================
+\graphicspath{{figures/}}
+
+% ============================================================
+% BIBTEX
+% ============================================================
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+\begin{document}
+
+% ============================================================
+% TITLE
+% ============================================================
+\title{\bfseries\Large
+Comparative Evaluation of Wavelet Thresholding Strategies for
+Noise Modelling and Denoising of OCT Images
+}
+
+\author{
+Hima Sagar B, Siva Rama Krishna Reddy Padala, Tripty Singh\\[6pt]
+\textit{Department of Computer Science and Engineering}\\
+\textit{Amrita School of Computing, Bengaluru}\\
+\textit{Amrita Vishwa Vidyapeetham, India}\\[4pt]
+\textit{bl.en.u4cse23014@bl.students.amrita.edu}\\
+\textit{bl.en.u4cse23241@bl.students.amrita.edu}\\
+\textit{tripty\_singh@blr.amrita.edu}
+}
+\date{}
+
+\maketitle
+% ============================================================
+% ABSTRACT
+% ============================================================
+\begin{abstract}
+Optical Coherence Tomography (OCT) is an advanced imaging technique used to visualize retinal structures; however, the images acquired with OCT have an intrinsic vulnerability to noise, specifically to speckle noise, that can make fine structural details difficult to perceive. In this paper, a comprehensive analysis of 2D Discrete Wavelet Transform (2D-DWT) based OCT image denoising methods is performed, addressing the effect of different wavelet bases, levels of decomposition, modes of thresholding and selection of the thresholding strategy. The main experiments are performed on the Duke Multiscale Sparsity Based Tomographic Denoising (MSBTD) OCT Image Database, which provides both raw and test spectral domain OCT images as well as the images with a high signal to noise ratio (SNR) that are considered ground truth. The OCT image denoising is tested for native images as well as the images corrupted with noise added artificially (Gaussian, speckle, Poisson and salt-and-pepper). Different wavelet families, different decomposition levels, different modes of thresholding (hard and soft) and different threshold selection strategies (VisuShrink, SureShrink, BayesShrink) are compared. Denoising results are quantified using MSE, PSNR, SSIM, CNR and ENL metrics. To test whether the conclusions extend beyond a single database, the study is extended to two further public OCT databases, the Duke Srinivasan 2014 database (585 B-scans from 45 volumes) and OCTDL (820 images from 820 patients), which have no averaged reference; on them the synthetic-noise experiment is repeated with the original image as pseudo-reference and the native images are assessed with no-reference metrics.
+\end{abstract}
+
+% ============================================================
+% KEYWORDS
+% ============================================================
+\par\medskip\noindent\textbf{\textit{Keywords---}}
+Optical Coherence Tomography (OCT),
+OCT Denoising,
+Speckle Noise,
+Discrete Wavelet Transform (DWT),
+Wavelet Thresholding,
+Image Restoration,
+Retinal Imaging.
+\par\bigskip
+
+% ============================================================
+% 1. INTRODUCTION
+% ============================================================
+\section{Introduction}
+Optical Coherence Tomography (OCT) is an imaging modality that provides high resolution images of biological tissues using non-invasive techniques. OCT is rapidly becoming an important tool in ophthalmic imaging, particularly in analyzing the structure of the retina [1]. Using SD-OCT allows obtaining highly resolved retinal B-scan images in which specific layers of the retina can be distinguished easily. Retaining these structural features is very important because even slight alterations in the retinal structure provide significant diagnostic and quantified image data [2] [4].
+
+Although there is a high spatial resolution of images in the OCT imaging, this imaging method is still vulnerable to noise and image degradation [3]. In this regard, speckle is one of the characteristics of coherent imaging that appears due to interference of the backscattered optical signal [7]. In other words, speckle affects local image contrast as well as concealing the anatomical structures of interest that makes their visualizations and further analysis rather problematic [1] [8]. However, too much of denoising may lead to image information loss [6]. Therefore, denoising of OCT images should balance between noise removal and retention of structural information [9].
+
+Some techniques that have been attempted for OCT image denoising include spatial filters, multi-frame averaging, sparse representation techniques, nonlocal and volumetric techniques, transform domain techniques, and more recently, deep learning and self-supervised techniques [3]. Multi-frame averaging helps in improving the signal to noise ratio but the downside is that multiple acquisitions are needed. It is also sensitive to motion artefacts and registration errors. Hence, acquiring paired data can be challenging [5] [12]. Sparse and multiscale techniques have exhibited their promise in the use of high SNR OCT images for computational OCT restoration. Some of the recent attempts at OCT image restoration have included multiscale BM4D, wavelet transforms [8], convolutional networks [8], blind spot self-supervised methods [5], transformers [6] [12], and diffusion based methods [10].
+
+A wavelet-based approach to de-noising can help solve this problem through the utilization of an interpretable transform domain method [5] [10]. In the 2-D DWT, OCT images are decomposed into low-frequency and directional sub-bands at different spatial scales to separate the background structure from noisy edges [2] [8]. De-noising can then be achieved through the utilization of thresholding techniques in wavelet coefficients and reconstruction of the image using an inverse transformation. The efficiency of the approach will depend on various factors like wavelet basis choice, decomposition level, thresholding type, and threshold choice [8]. Recently, the most advanced studies in the OCT field still involve wavelet and frequency domains individually or in combination with other architectures [6] [10] [11].
+
+The Duke MSBTD data set has been used for the systematic investigation of 2-D DWT based OCT image denoising in the current study [1] [6]. The study aims at testing various wavelet bases, levels of decomposition, hard and soft thresholding, and various threshold estimation approaches like VisuShrink, SureShrink and BayesShrink. Experiments have been performed for native OCT image denoising as well as for various kinds of synthetic noise injection experiments including Gaussian, speckle, Poisson, and Salt and Pepper noise considering that the basic physical noise model plays a crucial role in the process of image restoration [7]. Restoration results will be analyzed using MSE, PSNR, SSIM, CNR and ENL as the evaluation metrics for both noise removal and structure preservation [1] [3] [9]. The objective is to develop a transparent and reproducible baseline to understand the effect of classical wavelet parameters on OCT image restoration [8] [10] [12].
+
+A small number of only 17 image pairs is not enough for generalisation of such a baseline. Therefore, the study is expanded by using two more publicly available OCT datasets, the Duke Srinivasan 2014 dataset [28] and the OCTDL dataset [29], which provide 1,405 images in total. These datasets do not include any reference averaged on the dataset, therefore, only the controlled-noise experiment and no-reference contrast measures could be applied to them. The limitations of this approach are discussed in Section~\ref{sec:extended_results}.
+% ============================================================
+% 2. LITERATURE SURVEY
+% ============================================================
+\section{Literature Survey}
+
+Abbasi et al. [1] proposed a mixed multiscale block matching and 4D filtering (mmBM4D) method for 3D optical coherence tomography (OCT) volumetric denoising. The authors addressed the issue of severe speckle noise damaging local image structures and extended a 2D multiscale construction to 3D volumes, which showed improved peak signal to noise ratio (PSNR) and contrast to noise ratio (CNR) over the standard BM4D. However, the effect of individual 2D discrete wavelet transform (DWT) design parameters such as the wavelet family, decomposition depth, and coefficient thresholding strategy is not separated in the study; instead, a multiscale 3D/BM4D framework is presented.
+
+The problem of inner retinal cyst segmentation in noisy OCT imagery was handled by Darooei et al. [2] using a Dual Tree Complex Wavelet Transform (DTCWT) within a deep learning framework. Since speckle noise reduces contrast and blurs boundaries of pathological regions, the authors used DTCWT as a preprocessing and feature extraction layer and used complex wavelet subbands as input representations for segmentation tasks. Their results showed that the representations in the wavelet domain can show directional and high-frequency OCT features that are important to be preserved for anatomical boundaries in noisy conditions. As this is mainly a segmentation study and not a direct denoising benchmark, the relationship between classical wavelet design parameters and pure transform-domain denoising is left ignored.
+
+A thorough systematic review of deep-learning-based OCT denoising methodologies was performed by Ahmed et al. [3], who carefully reviewed 41 selected studies from an initial pool of 95 publications. The analysis showed a strong reliance on convolutional neural networks (CNNs), generative adversarial networks (GANs), and self-supervised frameworks across various datasets. Importantly, the experimental protocols and the reported metrics were different across studies, precluding meaningful direct quantitative comparison or meta-analysis. The systematic review shows the absence of standard reporting and controlled evaluation protocols in the literature, signifying a need for rigorous benchmarked studies with common datasets and evaluation metrics.
+
+Jovanov and Philips [4] proposed an iterative 3D volumetric denoising algorithm for improving the quality of rendered 3D OCT visualizations. Their approach is based on the idea that independent 2D B-scan processing introduces spatial inconsistency and therefore processes the whole volume at once to exploit spatial redundancy between adjacent B-scans. The proposed framework keeps track of estimated noise levels along with an explicit structural sharpness measure and iteratively improves the volume until a target quality is met. While 3D context is very useful for spatial consistency, this motivates complementary investigation of computationally simpler 2D approaches where the effects of individual denoising parameters can be separated.
+
+To overcome the practical challenge of obtaining perfectly registered and noise-free OCT reference scans, Ge et al. [5] proposed a self-supervised dual blind-spot network (Blind2Unblind). The authors proposed a characteristic-divergent image sampling strategy to sample adjacent pixel patches from a single noisy B-scan to feed into a multi-scale attention network to remove the dependency on paired clean target images. The self-supervised framework does not rely on explicit clean targets, but depends on a specialized network architecture and training objective. Conversely, in deterministic transform-domain denoising methods, the denoising behavior can be directly related to explicitly defined wavelet coefficients and thresholding parameters.
+
+Lu et al. [6] proposed the PSCAT, a lightweight transformer architecture for joint denoising and super-resolution of retinal OCT images with speckle degradation. The network utilizes parallel spatial window-based self-attention and channel attention modules to learn the global structural dependencies. To address the over-smoothing issue in pure spatial restoration, the authors proposed a hybrid loss function that combines spatial loss with an explicit Fast Fourier Transform (FFT) frequency-domain loss. This combination suggested that explicit frequency-aware processing remains critical for preserving high-frequency structural details.
+
+Yang et al. [7] explored the physics of OCT image degradation and the limitations of generic synthetic noise generation. The paper suggests that the different noise components of real OCT acquisition cannot be adequately modeled by oversimplified additive-Gaussian assumptions. The authors therefore developed a physics-based model that separates multiplicative speckle noise that scales with tissue backscatter from additive equipment noise. They experimentally verified that training deep-learning models on such physically realistic degradation profiles leads to significantly better preservation of structural boundaries. However, the study was limited to deep-network training without a systematic evaluation of the interplay of these different controlled noise distributions with classical 2-D wavelet parameters.
+
+Li et al. [8] proposed a hybrid restoration framework using the Discrete Wavelet Transform (DWT), Stationary Wavelet Transform (SWT), and a deep convolutional neural network (DnCNN) for speckle reduction in OCT. The architecture decomposes the input OCT B-scan by DWT to separate the structural background from the noise-heavy high-frequency subbands, which are then processed by DnCNN to remove residual speckle while preserving fine tissue textures. The paper successfully combines explicit frequency-domain representation with learned denoising, but it does not systematically separate or assess the baseline denoising ability of the classical 2-D DWT itself under different parameter settings.
+
+Zhao et al. [9] proposed MFFA-GAN, a generative adversarial network (GAN) with multi-level feature fusion and efficient local attention for retinal OCT image denoising. The proposed generator combines multi-scale feature maps to overcome the trade-off that aggressive filtering smoothes the boundaries between layers while conservative filtering leaves speckle in the background, so that both global semantic context and local spatial boundaries can be captured. The framework was evaluated based on PSNR, SSIM, CNR, and ENL and showed good performance in terms of background noise suppression and structural sharpness preservation. However, the approach has the computational and training complexity of adversarial generative architectures and still relies on the training distribution.
+
+Yang et al. [10] proposed a time-step encoded high-frequency enhanced diffusion model THFN-OCT to avoid over-smoothing in standard deep-learning denoising. Aware that speckle and anatomical boundaries are entangled at high frequency, the framework explicitly decouples frequency information by a Fast Fourier Transform attention module. A time-step-aware attention mechanism guides the dynamic recovery of high-frequency details throughout the reverse diffusion process. Though the model can achieve superior edge preservation through frequency-aware restoration, its iterative generation process requires high computational overhead.
+
+Zhang et al. [11] proposed FEN2N, a frequency-aware self-supervised framework for denoising handheld MEMS-OCT images without requiring clean reference targets. The network utilizes Neighbor2Neighbor self-supervision, wavelet-guided spectral pooling modules, and frequency-domain-enhanced receptive-field blocks for selective system artifacts and multiplicative speckle. On MEMS-OCT tissue scans, the framework demonstrates significant improvements in PSNR and SSIM over baseline models. While this work confirms the importance of wavelet-domain guidance in modern self-supervised restoration, its validation relies on a specific neural architecture and the performance of classical 2D DWT parameter choices is not investigated on standard clinical retinal SD-OCT data.
+
+Bepery et al. [12] presented a BanglaOCT2025 dataset with a self-supervised volumetric restoration model Flip Flop Swin Transformer (FFSwin). The network uses an alternating attention mechanism that alternates between intra-slice spatial features and inter-slice depth continuity of fovea-centric 3D sub-volumes to exploit the spatial continuity across adjacent B-scans without paired ground truth. The method was effective for suppression of speckle noise while preserving important pathological biomarkers. However, the 3D attention-based architecture has significantly higher computational and memory requirements than a 2D transform-domain pipeline, showing that although the field is moving toward 3D contextual restoration, a deliberately simpler, parameter-transparent 2D benchmark is still useful.
+
+Further work related to the present study includes DWT-based OCT denoising with spatial-domain feature fusion [13], OCT despeckling based on tensor singular value decomposition [14], the self-supervised methods SSN2V [15] and Self2Self [16], autoencoder-based denoising combined with a block-based Wiener filter [17], single-spectrogram self-denoising [18], cross-domain knowledge integration [19] and the two-stage unsupervised network PSB-DSN [20]. Multiscale transforms (wavelets, ridgelets, curvelets and shearlets) have also been compared for image denoising [21], restoration of noisy images has been evaluated using MSE and PSNR [22], and curvelet-based denoising has been applied to mammograms [23]. Wavelet families have been compared for medical image fusion [24], and wavelet-domain denoising has been applied to fundus images [25] and combined with total-variation regularisation [26].
+
+Overall, the surveyed literature presents a major paradigm shift in OCT image restoration, from classical volumetric filtering to multiscale, self-supervised, transformer, GAN, and diffusion-based architectures. The major technical challenge in all these different strategies is to eliminate signal-dependent speckle noise and retain the high-frequency boundaries of retinal layers. Importantly, these studies show that frequency-domain information remains important even in modern learned systems. The trend in advanced architectures is the explicit inclusion of frequency-aware processing, such as Fourier-domain attention, wavelet-guided spectral pooling, or hybrid DWT convolutional pipelines, to avoid the over-smoothing that is typical of purely spatial-domain deep-learning networks.
+
+The literature suffers from high dataset heterogeneity, varying noise model assumptions, inconsistent evaluation metrics, and increasing architectural complexity. Such heterogeneity makes it very challenging to disentangle the effect of individual frequency-domain design choices on image reconstruction. Therefore, the literature reviewed in this paper does not show a recent work that systematically isolates the effects of 2D DWT wavelet basis, decomposition level, thresholding mode, and threshold-selection strategy on multiple controlled noise models with a consistent raw/reference OCT evaluation framework. The lack of such a methodology motivates the controlled deterministic analysis to establish a transparent mathematical baseline for transform-domain OCT restoration.
+
+% ============================================================
+% 3. METHODOLOGY
+% ============================================================
+\section{Methodology}
+
+This study offers an extensive investigation of 2D Discrete Wavelet Transform (2-D DWT) denoising of Spectral Domain Optical Coherence Tomography (SD-OCT) images. This technique examines the effect of the choice of wavelet basis, decomposition level, threshold mode, and threshold selection method on OCT image denoising [1] [11]. There are two paths of experimentation that are examined: direct denoising of the OCT image using the native images from the Duke MSBTD dataset and denoising with artificial noise added to the high SNR averaged images as references. Further details about denoising on two additional datasets without averaged references can be found in Section~\ref{sec:extended_method}.
+
+The complete process involves data preparation, noise modelling, homomorphic transform for multiplicative speckle (optional), 2D wavelet decomposition, coefficient thresholding, reconstruction of image, baseline comparison and quantitative image quality assessment.
+
+% ------------------------------------------------------------
+\subsection{Overall Experimental Architecture}
+% ------------------------------------------------------------
+
+A full experiment paradigm includes two parallel tracks. In track A, the original raw/test OCT images from the Duke MSBTD database are considered as observations, while the averaged images serve as high-SNR reference images [6]. In track B, artificial noise is added to the reference image first, and then the wavelet-based denoising is done [7].
+
+The overall processing pipeline is illustrated in Fig.~\ref{fig:overall_architecture}.
+
+\begin{figure}[t]
+\centering
+
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    font=\footnotesize,
+    box/.style={draw, rounded corners=2pt, align=center, inner sep=5pt, line width=0.6pt},
+    inputbox/.style={box, text width=4.0cm, minimum height=0.8cm, fill=white},
+    enginebox/.style={box, text width=6.2cm, minimum height=0.7cm, fill=blue!4},
+    baselinebox/.style={box, text width=3.6cm, minimum height=0.8cm, fill=green!4},
+    widebox/.style={box, text width=15.5cm, minimum height=0.75cm, fill=gray!12},
+    container/.style={draw, thick, rounded corners=5pt, inner sep=0.3cm, line width=0.7pt},
+    flow/.style={draw, -Latex, line width=0.7pt, rounded corners=2pt}
+]
+
+% ---------------- DATASET ----------------
+\node[widebox, font=\bfseries] (dataset) {Duke MSBTD Dataset (17 Clinical Volumes)};
+
+% ---------------- TRACK A (LEFT) ----------------
+\node[inputbox, below=1.2cm of dataset, xshift=-5.0cm] (raw) {Raw Single B-Scan\\(Test Image, Low SNR)};
+\node[inputbox, below=0.6cm of raw] (prepA) {Preprocessing \& Normalization\\$[0,1]$};
+
+% ---------------- TRACK B (RIGHT) ----------------
+\node[inputbox, below=1.2cm of dataset, xshift=5.0cm] (reference) {Averaged Reference B-Scan\\(Ground Truth, High SNR)};
+\node[inputbox, below=0.6cm of reference] (noise) {Controlled Synthetic Noise Injection\\Gaussian, Speckle, Poisson, S\&P};
+\node[inputbox, below=0.6cm of noise] (prepB) {Preprocessing \& Normalization\\$[0,1]$};
+
+% ---------------- TRACK LABELS ----------------
+\node[font=\bfseries\scriptsize, left=0.15cm of prepA] (trackA) {Track A};
+\node[font=\bfseries\scriptsize, right=0.15cm of prepB] (trackB) {Track B};
+
+% ---------------- MIDPOINT BELOW PREP BOXES ----------------
+\coordinate (midTop) at ($(prepA.south)!0.5!(prepB.south)$);
+
+% ---------------- CORE WAVELET ENGINE ----------------
+% Placed well below BOTH prepA and prepB, using the lower of the two
+% plus a large fixed gap so nothing above can ever collide.
+\node[enginebox, below=2.6cm of midTop, xshift=-2.0cm] (log)
+  {1. Log-Transform\\(Optional Homomorphic Mode: $\ln(I+\epsilon)$)};
+\node[enginebox, below=0.45cm of log] (dwt)
+  {2. 2D Discrete Wavelet Transform (2D DWT)\\
+   $\psi\in\{\mathrm{haar},\mathrm{db2\!-\!8},\mathrm{sym4\!-\!8}\}$, Levels: $L\in\{1,\ldots,4\}$};
+\node[enginebox, below=0.45cm of dwt] (threshold)
+  {3. Detail Subband Thresholding Stage\\
+   Estimator: $\hat{\sigma}=\mathrm{median}(|HH_1|)/0.6745$\\
+   Strategies: VisuShrink, SureShrink, BayesShrink\\
+   Modes: $\eta_H$ (Hard), $\eta_S$ (Soft)};
+\node[enginebox, below=0.45cm of threshold] (idwt) {4. Inverse 2D DWT (2D IDWT)};
+\node[enginebox, below=0.45cm of idwt] (exp) {5. Exp-Transform \& Range Clipping $[0,1]$};
+
+\node[container, fit={(log)(dwt)(threshold)(idwt)(exp)}, inner sep=0.35cm] (engine) {};
+\node[font=\bfseries\footnotesize, text=blue!55!black, above=0.15cm of engine.north] (engineLabel) {Core Wavelet Denoising Engine};
+
+% ---------------- BENCHMARK BASELINES ----------------
+% Pushed well clear to the right of the engine AND below the Track B
+% preprocessing box, so it cannot touch either.
+\node[baselinebox, right=3.2cm of dwt] (spatial)
+  {Classical Spatial Filters\\Gaussian $\sigma\in\{1,2\}$\\Median $3\times3$, $5\times5$};
+\node[baselinebox, below=0.6cm of spatial] (dictionary)
+  {MSBTD Dictionary Benchmark\\Benchmark Reconstruction};
+
+\node[container, fit={(spatial)(dictionary)}, inner sep=0.3cm] (baselines) {};
+\node[font=\bfseries\footnotesize, text=green!45!black, above=0.15cm of baselines.north] (baselinesLabel) {Benchmark Baselines};
+
+% ---------------- QUANTITATIVE EVALUATION ----------------
+\node[widebox, below=1.1cm of exp, xshift=2.0cm, font=\bfseries] (metrics)
+  {Quantitative Metrics Evaluation\\
+   Full-Reference: MSE, PSNR, SSIM, Edge Preservation ($\beta$)\\
+   Clinical / Contrast: CNR, ENL};
+
+% ============================================================
+% FLOW ARROWS — explicit orthogonal routing
+% ============================================================
+
+% Dataset -> Track A / Track B
+\draw[flow] (dataset.south) -- ++(0,-0.35cm) -| (raw.north);
+\draw[flow] (dataset.south) -- ++(0,-0.35cm) -| (reference.north);
+
+% Track A internal
+\draw[flow] (raw.south) -- (prepA.north);
+
+% Track B internal
+\draw[flow] (reference.south) -- (noise.north);
+\draw[flow] (noise.south) -- (prepB.north);
+
+% Track A/B -> Core Engine (route down to midTop level, then into top of engine)
+\draw[flow] (prepA.south) -- ++(0,-0.5cm) -| (log.north -| log.west);
+\draw[flow] (prepB.south) -- ++(0,-0.5cm) -| (log.north -| log.east);
+
+% Internal engine flow
+\draw[flow] (log.south) -- (dwt.north);
+\draw[flow] (dwt.south) -- (threshold.north);
+\draw[flow] (threshold.south) -- (idwt.north);
+\draw[flow] (idwt.south) -- (exp.north);
+
+% Engine -> Baselines
+\draw[flow] (dwt.east) -- (spatial.west);
+\draw[flow] (threshold.east) -- (dictionary.west);
+
+% Engine -> Metrics
+\draw[flow] (engine.south) -- (metrics.north -| engine.south);
+
+% Baselines -> Metrics
+\draw[flow] (baselines.south) -- ++(0,-0.6cm) -| (metrics.north -| baselines.south);
+
+\end{tikzpicture}%
+}
+
+\caption{
+Overview of OCT wavelet denoising and benchmarking framework architecture.
+The framework comprises two inputs streams, a wavelet denoising engine,
+classical and dictionary-based benchmark baselines, and an evaluation step
+using image quality and clinical/contrast metrics.
+}
+
+\label{fig:overall_architecture}
+
+\end{figure}
+The general wavelet-denoising operation can be represented as
+
+\begin{equation}
+I
+\xrightarrow{\mathrm{DWT}}
+W
+\xrightarrow{T_{\lambda}}
+\widehat{W}
+\xrightarrow{\mathrm{IDWT}}
+\widehat{I},
+\end{equation}
+
+where $I$ denotes the input OCT image, $W$ represents its wavelet coefficients, $T_{\lambda}$ denotes the selected thresholding operation, and $\widehat{I}$ is the reconstructed denoised image.
+
+For multiplicative speckle processing, the wavelet operation is preceded by a logarithmic transformation and followed by an inverse exponential transformation.
+
+% ------------------------------------------------------------
+\subsection{Dataset Preparation}
+% ------------------------------------------------------------
+
+The main database used in the reference-based experiments (Tracks A and B) is the Duke Multiscale Sparsity Based Tomographic Denoising (MSBTD) database. This database is comprised of 17 SDOCT databases. Each individual database has one raw/test OCT image and one averaged image. Therefore, the averaged image is a high-SNR reference image, although it may not be completely free from noise. Two more databases used for extended evaluation are discussed in Section~\ref{sec:extended_method} and Section~\ref{sec:additional_databases}.
+
+The original dataset is still the same. Images are read and normalized to the floating point representation. There is no unseen resizing or cropping, and images retain their original dimensions throughout evaluation.
+
+The data set can be written as
+
+\begin{equation}
+\mathcal{D}
+=
+\left\{
+\left(
+I_i^{\mathrm{raw}},
+I_i^{\mathrm{ref}}
+\right)
+\right\}_{i=1}^{17},
+\end{equation}
+
+where $I_i^{\mathrm{raw}}$ denotes the raw/test OCT image for dataset $i$ and $I_i^{\mathrm{ref}}$ denotes the corresponding high-SNR averaged reference image.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[
+        width=0.65\columnwidth,
+        keepaspectratio
+    ]{figures/dataset_pair.png}
+    \caption{
+    Representative raw/test and corresponding high-SNR averaged
+    OCT images from the Duke MSBTD dataset.
+    }
+    \label{fig:dataset_pair}
+\end{figure}
+
+% ------------------------------------------------------------
+\subsection{Noise Modelling}
+\label{sec:noise}
+% ------------------------------------------------------------
+
+Two approaches to generate noise on OCT raw/Test Images are considered. In the first approach, we take advantage of inherent noise in the original OCT test/Reference Images. In the second approach, controlled noise is added to the high SNR reference OCT Images.
+
+The four models of synthetic noise under consideration include Gaussian Noise, Multiplicative Speckle Noise, Poisson Noise and Salt-and-Pepper Noise.
+
+% ------------------------------------------------------------
+\subsubsection{Gaussian Noise}
+% ------------------------------------------------------------
+
+Gaussian noise is modeled as an additive random process:
+
+\begin{equation}
+Y = X + N,
+\end{equation}
+
+where $X$ denotes the reference image, $Y$ denotes the noisy image, and the noise component is defined as
+
+\begin{equation}
+N \sim \mathcal{N}(0,\sigma^2),
+\end{equation}
+
+where $\sigma$ controls the noise strength.
+
+Multiple Gaussian noise levels were evaluated to examine the robustness of the denoising framework under different degradation conditions.
+
+% ------------------------------------------------------------
+\subsubsection{Speckle Noise}
+% ------------------------------------------------------------
+
+OCT speckle is treated as a multiplicative noise component and is represented using the simplified model
+
+\begin{equation}
+Y = X(1+N),
+\end{equation}
+
+where $N$ represents the stochastic multiplicative component.
+
+Conventional wavelet thresholding is more naturally formulated for additive noise; so an optional homomorphic transformation is applied for the native multiplicative-speckle branch.
+
+% ------------------------------------------------------------
+\subsubsection{Poisson Noise}
+% ------------------------------------------------------------
+
+Poisson noise, which is a synthetic model of intensity-dependent noise, is then added. First, the reference image is converted into non-negative intensity form, and Poisson noise perturbations are created according to the method proposed in . The parameters used in all experiments are identical and taken from [7].
+
+% ------------------------------------------------------------
+\subsubsection{Salt-and-Pepper Noise}
+% ------------------------------------------------------------
+
+
+An impulsive-noise stress test is also added by salt-and-pepper noise. Randomly, some percentage of image pixels are replaced by extremely low or high intensity values. We assess the robustness of the proposed denoising framework in relation to impulsive artifacts at different levels of corruption.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[
+        width=0.65\columnwidth,
+        keepaspectratio
+    ]{figures/noise_models.png}
+    \caption{
+    Synthetic noise generation framework used for controlled
+    OCT denoising experiments.
+    }
+    \label{fig:noise_models}
+\end{figure}
+
+% ------------------------------------------------------------
+% NOTE:
+% The previous Figure 4, which contained the homomorphic pipeline,
+% has been completely removed.
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+\subsection{Homomorphic Transformation for Speckle}
+% ------------------------------------------------------------
+
+To handle multiplicative speckle noise, a homomorphic transformation is applied to get an approximate additive formulation before wavelet thresholding.
+
+Given
+
+\begin{equation}
+Y = X(1+N),
+\end{equation}
+
+the logarithmic transformation is expressed as
+
+\begin{equation}
+Z = \log(Y+\epsilon),
+\end{equation}
+
+where $\epsilon$ is a small positive value introduced to prevent numerical instability for zero-valued pixels.
+
+The transformed image is then processed by means of wavelet denoising. After inverse wavelet reconstruction, the image will be converted back into the original intensity domain with
+
+\begin{equation}
+\widehat{X} = \exp(\widehat{Z}).
+\end{equation}
+
+The logarithmic transformation is applied only when there is multiplicative-to-additive transformation of noise model, and it is not used automatically in additive synthetic noise tests.
+% ------------------------------------------------------------
+\subsection{Two-Dimensional Discrete Wavelet Transform}
+% ------------------------------------------------------------
+
+The basic step for denoising is using the two-dimensional Discrete Wavelet Transform (DWT). The process of a single-level 2-D DWT decomposes an OCT image into one approximate sub-band and three directional detail sub-bands:
+
+\begin{equation}
+I
+\xrightarrow{\mathrm{DWT}}
+\{LL,LH,HL,HH\}.
+\end{equation}
+
+The $LL$ subband contains low-frequency approximation information, whereas $LH$, $HL$, and $HH$ represent directional high-frequency details.
+
+The low frequency subband holds mostly the gross anatomical information, whereas the detail subbands hold the edges, borders, textures and other high frequency information. Thresholding of the detail coefficients is done primarily because of the presence of noise, which can influence the high frequency coefficients greatly [8].
+
+% ------------------------------------------------------------
+% NOTE:
+% The previous Figure 5, which contained the DWT decomposition
+% image, has been completely removed.
+% ------------------------------------------------------------
+
+For the multi-level decomposition, the approximation subband is recursively decomposed. The study considers decomposition Levels 1--4, if the corresponding image dimensions allow the chosen decomposition depth.
+
+% ------------------------------------------------------------
+\subsection{Wavelet Families}
+% ------------------------------------------------------------
+
+The wavelet basis is treated as an experimental variable. The following wavelet families are evaluated:
+
+\begin{itemize}
+    \item Haar,
+    \item Daubechies: db2, db4, db8,
+    \item Symlets: sym4, sym8.
+\end{itemize}
+
+These bases have different properties in relation to their compact support, smoothness, symmetry, and vanishing moments. Their comparison would enable us to determine the impact of transform basis on OCT denoising and structural preservation.
+
+% ------------------------------------------------------------
+\subsection{Wavelet Coefficient Thresholding}
+% ------------------------------------------------------------
+
+The detail coefficients are thresholded following the wavelet decomposition. The objective is to discard low-amplitude coefficients that relate to noise and retain those that relate to useful structures in the image.
+
+We examined two thresholding modes: hard and soft thresholding.
+
+% ------------------------------------------------------------
+\subsubsection{Hard and Soft Thresholding}
+% ------------------------------------------------------------
+
+Both the hard and soft thresholding methods are applied to carry out the thresholding process for the detail subband. Let  $w$ be the detail wavelet coefficient and $\lambda$ be the selected threshold using one of the threshold selection methods.
+
+The hard thresholding function $\eta_H$ is given by
+
+
+\begin{equation}
+\eta_H(w,\lambda)
+=
+\begin{cases}
+w, & \text{if } |w| \geq \lambda,\\
+0, & \text{if } |w| < \lambda.
+\end{cases}
+\label{eq:hard_thresh}
+\end{equation}
+
+Conversely, the soft thresholding function $\eta_S$ shrinks the non-zero coefficients toward zero, maintaining signal continuity:
+
+\begin{equation}
+\eta_S(w,\lambda)
+=
+\begin{cases}
+\operatorname{sgn}(w)(|w|-\lambda),
+& \text{if } |w| \geq \lambda,\\
+0, & \text{if } |w| < \lambda.
+\end{cases}
+\label{eq:soft_thresh}
+\end{equation}
+
+However, the key distinction between the two is that hard thresholding will not change the value of coefficients higher than the threshold value, whereas soft thresholding decreases the value of such coefficients to zero.
+% ------------------------------------------------------------
+\subsection{Threshold-Selection Strategies}
+% ------------------------------------------------------------
+
+The three thresholding methods that have been considered are: VisuShrink, SureShrink, and BayesShrink.
+
+% ------------------------------------------------------------
+\subsubsection{VisuShrink}
+% ------------------------------------------------------------
+
+Universal thresholding or VisuShrink thresholding involves the estimated standard deviation of noise and the number of wavelets. Most frequently used threshold is
+\begin{equation}
+\lambda_{\mathrm{univ}}
+=
+\sigma\sqrt{2\ln N},
+\end{equation}
+
+where $\sigma$ represents the estimated noise standard deviation and $N$ denotes the number of coefficients considered by the implementation.
+
+% ------------------------------------------------------------
+\subsubsection{SureShrink}
+% ------------------------------------------------------------
+
+SureShrink estimates a data-driven threshold based on Stein’s Unbiased Risk Estimate (SURE). The threshold value is estimated from the reconstruction risk based on observed wavelet coefficients.
+% ------------------------------------------------------------
+\subsubsection{BayesShrink}
+% ------------------------------------------------------------
+
+BayesShrink is developed using Bayesian approach to obtain the threshold value for each subband according to the statistics of the observed wavelet coefficients and probability density function of the original signal.
+
+The three methods have been compared under similar wavelet and decomposition settings in order to study the impact of threshold selection process on OCT image denoising.
+
+% ------------------------------------------------------------
+\subsection{Wavelet Reconstruction}
+% ------------------------------------------------------------
+
+After thresholding, the modified coefficients are reconstructed using the inverse DWT:
+
+\begin{equation}
+\widehat{I}
+=
+\mathrm{IDWT}
+\left(
+\widehat{LL},
+\widehat{LH},
+\widehat{HL},
+\widehat{HH}
+\right).
+\end{equation}
+
+The homomorphic speckle branch reconstruction occurs in the log-domain, followed by the inverse exponential transform that was mentioned previously.
+
+The final image is normalised in case of requirement for metric compatibility, although the intensity range between reference and reconstructed images is the same.
+% ------------------------------------------------------------
+\subsection{Baseline Methods}
+% ------------------------------------------------------------
+
+Two conventional spatial-domain filters are included as baseline methods:
+
+\begin{itemize}
+    \item Gaussian filtering,
+    \item Median filtering.
+\end{itemize}
+
+These serve to compare the performance of spatial smoothing and the proposed multi-resolution wavelets approach.
+
+The original software package, Duke MSBTD, produces outputs which are saved as baseline outputs in case they are required. It must be noted that these are taken as MSBTD outputs themselves and not as a reimplementation of the MSBTD algorithm.
+% ------------------------------------------------------------
+\subsection{Quantitative Evaluation Metrics}
+% ------------------------------------------------------------
+
+The performance of the images after denoising is measured using Mean Squared Error (MSE), Peak Signal-to-Noise Ratio (PSNR), Structural Similarity Index Measure (SSIM), Contrast to Noise Ratio (CNR), and Equivalent Number of Looks (ENL).
+% ------------------------------------------------------------
+\subsubsection{Mean Squared Error}
+% ------------------------------------------------------------
+
+For a reference image $I$ and reconstructed image $\widehat{I}$, MSE is defined as
+
+\begin{equation}
+\mathrm{MSE}
+=
+\frac{1}{MN}
+\sum_{i=1}^{M}
+\sum_{j=1}^{N}
+\left[
+I(i,j)-\widehat{I}(i,j)
+\right]^2.
+\end{equation}
+
+Lower MSE indicates lower pixel-wise reconstruction error.
+
+% ------------------------------------------------------------
+\subsubsection{Peak Signal-to-Noise Ratio}
+% ------------------------------------------------------------
+
+PSNR is given by
+
+\begin{equation}
+\mathrm{PSNR}
+=
+10\log_{10}
+\left(
+\frac{MAX_I^2}{\mathrm{MSE}}
+\right),
+\end{equation}
+
+where $MAX_I$ is the maximum valid intensity of the image representation used for evaluation.
+
+Higher PSNR indicates lower reconstruction error.
+
+% ------------------------------------------------------------
+\subsubsection{Structural Similarity Index}
+% ------------------------------------------------------------
+
+The metric SSIM computes the structural correlation between the denoised and reference images. In contrast to the pixel-based metrics, SSIM includes local luminance, contrast and structural similarities in its evaluation.
+
+Therefore, along with noise reduction, the SSIM measure is introduced in the assessment of retinal morphology preservation.
+
+% ------------------------------------------------------------
+\subsubsection{Contrast-to-Noise Ratio}
+% ------------------------------------------------------------
+
+The CNR value is employed in computing the contrast between foreground and background regions depending on the variance of the two regions. The foreground and background regions are picked in the same way in all experiments in order to compare the different noise reduction techniques.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[
+        width=0.65\columnwidth,
+        keepaspectratio
+    ]{figures/cnr_roi.png}
+    \caption{
+    Illustration of the foreground and background regions used
+    for ROI-based CNR evaluation.
+    }
+    \label{fig:cnr_roi}
+\end{figure}
+
+% ------------------------------------------------------------
+\subsubsection{Equivalent Number of Looks}
+% ------------------------------------------------------------
+
+Value of ENL is calculated for measuring the homogeneity of the local region within the selected fairly homogeneous regions. It provides one more method of calculating the residual intensity variations once the noise is eliminated from the image.
+
+Calculation of CNR and ENL is made on the basis of the definitions provided in the experimental code.
+
+% ------------------------------------------------------------
+\subsection{Experimental Design}
+% ------------------------------------------------------------
+
+The experimental design is centered around the impact of wavelet family, decomposition level, thresholding strategy, method of threshold determination, and noise types. These variables are introduced in brief below:
+Table~\ref{tab:experimental_factors}.
+
+\begin{table}[t]
+\centering
+\caption{Experimental factors considered in the denoising study.}
+\label{tab:experimental_factors}
+
+\resizebox{\fitwidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+\textbf{Factor} & \textbf{Values} \\
+\midrule
+Databases & Duke MSBTD (17 pairs), Duke Srinivasan 2014 (585 B-scans), OCTDL (820 images) \\
+Wavelet & Haar, db2, db4, db8, sym4, sym8 (full grid on Duke; sym8 and db8 on all images of the two new databases; all six on a 150-image subset of each) \\
+Decomposition level & 1, 2, 3, 4 \\
+Threshold mode & Hard, Soft \\
+Threshold strategy & VisuShrink, SureShrink, BayesShrink \\
+Real OCT track & Native raw/test OCT (Duke); no-reference CNR/ENL (new databases) \\
+Synthetic noise & Gaussian, Speckle, Poisson, Salt-and-Pepper \\
+Metrics & MSE, PSNR, SSIM, CNR, ENL \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+In Track A, the OCT raw image for each test is filtered according to the wavelets under investigation and compared against the respective average reference OCT image.
+
+For Track B, the average reference image of high signal-to-noise ratio is corrupted through a noise model and subsequently filtered using the same wavelet filter. The real reference image is applied in testing the effectiveness of the filter.
+
+This is done to ensure that both the cases are evaluated separately.
+
+% ============================================================
+% TRACK A VS TRACK B
+% REPLACEMENT FOR THE PREVIOUS TRACK FIGURE
+% ============================================================
+
+\begin{figure}[!t]
+\centering
+
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.45cm and 0.8cm,
+    box/.style={
+        draw,
+        rectangle,
+        rounded corners,
+        align=center,
+        text width=6.4cm,
+        inner sep=0.22cm,
+        minimum height=0.85cm,
+        font=\small
+    },
+    headerbox/.style={
+        box,
+        fill=gray!10,
+        font=\bfseries
+    },
+    rootbox/.style={
+        draw,
+        rectangle,
+        rounded corners,
+        align=center,
+        text width=9cm,
+        inner sep=0.25cm,
+        minimum height=0.85cm,
+        fill=gray!20,
+        font=\bfseries
+    },
+    line/.style={
+        draw,
+        -latex,
+        thick
+    }
+]
+
+% ------------------------------------------------------------
+% ROOT
+% ------------------------------------------------------------
+
+\node[rootbox] (root)
+{DUKE SDOCT 2012 BENCHMARK DATASET};
+
+% ------------------------------------------------------------
+% TWO TRACK HEADERS
+% ------------------------------------------------------------
+
+\node[
+    headerbox,
+    below left=0.8cm and 0.3cm of root
+] (trackA)
+{TRACK A: REAL CLINICAL OCT};
+
+\node[
+    headerbox,
+    below right=0.8cm and 0.3cm of root
+] (trackB)
+{TRACK B: SYNTHETIC NOISE BENCHMARK};
+
+% ------------------------------------------------------------
+% TRACK A
+% ------------------------------------------------------------
+
+\node[
+    box,
+    below=of trackA
+] (a_input)
+{Input: 17 Raw Single-Frame B-Scans\\
+Naturally corrupted by physical speckle};
+
+\node[
+    box,
+    below=of a_input
+] (a_ref)
+{Reference: Registered Multi-Frame\\
+Averaged B-Scan};
+
+\node[
+    box,
+    below=of a_ref
+] (a_pipe)
+{Pipeline:\\
+Standard 2D DWT\\
+Homomorphic Log-DWT};
+
+\node[
+    box,
+    below=of a_pipe
+] (a_param)
+{Parameter Space (144 configurations/dataset):\\
+6 Wavelets $\times$ 4 Levels $\times$ 2 Modes $\times$ 3 Rules};
+
+\node[
+    box,
+    below=of a_param
+] (a_obj)
+{Primary Objectives:\\
+Real in-vivo speckle reduction\\
+Contrast and structural preservation\\
+Clinical metric validation (CNR, ENL)};
+
+% ------------------------------------------------------------
+% TRACK B
+% ------------------------------------------------------------
+
+\node[
+    box,
+    below=of trackB
+] (b_input)
+{Input: 17 Averaged High-SNR\\
+Reference B-Scans};
+
+\node[
+    box,
+    below=of b_input
+] (b_noise)
+{Synthetic Noise Injections (Controlled):\\
+Gaussian ($\sigma \in [0.01,0.10]$)\\
+Speckle Multiplicative ($v \in [0.01,0.10]$)\\
+Poisson Shot ($p \in [1.0,1000]$)\\
+Salt and Pepper ($d \in [0.01,0.10]$)};
+
+\node[
+    box,
+    below=of b_noise
+] (b_param)
+{Parameter Space (2,304 configurations/dataset):\\
+16 Noise Conditions $\times$ 144 Wavelet Configurations};
+
+\node[
+    box,
+    below=of b_param
+] (b_obj)
+{Primary Objectives:\\
+Controlled noise robustness evaluation\\
+Ground-truth convergence analysis\\
+Sensitivity to known noise distributions};
+
+% ------------------------------------------------------------
+% ROOT CONNECTIONS
+% ------------------------------------------------------------
+
+\path[line]
+(root.south)
+-- ++(0,-0.35)
+-| (trackA.north);
+
+\path[line]
+(root.south)
+-- ++(0,-0.35)
+-| (trackB.north);
+
+% ------------------------------------------------------------
+% TRACK A CONNECTIONS
+% ------------------------------------------------------------
+
+\path[line] (trackA) -- (a_input);
+\path[line] (a_input) -- (a_ref);
+\path[line] (a_ref) -- (a_pipe);
+\path[line] (a_pipe) -- (a_param);
+\path[line] (a_param) -- (a_obj);
+
+% ------------------------------------------------------------
+% TRACK B CONNECTIONS
+% ------------------------------------------------------------
+
+\path[line] (trackB) -- (b_input);
+\path[line] (b_input) -- (b_noise);
+\path[line] (b_noise) -- (b_param);
+\path[line] (b_param) -- (b_obj);
+
+\end{tikzpicture}%
+}
+
+\caption{
+Bifurcated experimental evaluation methodology mapping Track A
+(real clinical data) and Track B (synthetic benchmarking) on the Duke 2012 database.
+The extended evaluation on two further databases is described in Section~\ref{sec:extended_method}.
+}
+\label{fig:track_a_track_b}
+
+\end{figure}
+% ============================================================
+% ALGORITHMIC PROCESSING PROCEDURE
+% ============================================================
+
+\subsection{Algorithmic Processing Procedure}
+
+The complete wavelet-based denoising procedure can be summarized as the following sequence.
+
+\begin{enumerate}
+    \item Load the raw/test or synthetically degraded OCT image.
+    \item Convert the image to a floating-point representation and apply the required normalization.
+    \item For multiplicative speckle processing, apply the logarithmic transformation.
+    \item Perform the selected multi-level 2-D DWT.
+    \item Estimate the threshold according to the selected threshold strategy.
+    \item Apply hard or soft thresholding to the selected detail coefficients.
+    \item Perform the inverse DWT to reconstruct the image.
+    \item For homomorphic processing, apply the inverse exponential transformation.
+    \item Restore the appropriate image intensity range.
+    \item Compare the reconstructed image with the corresponding reference image.
+    \item Calculate MSE, PSNR, SSIM, CNR, and ENL.
+    \item Store the reconstructed image, residual image, configuration, and quantitative results.
+\end{enumerate}
+
+% ------------------------------------------------------------
+\subsection{Reproducibility and Experimental Control}
+% ------------------------------------------------------------
+
+The complete experimental pipeline is coded in Python with standard numerical and image-processing libraries. No changes have been made to the initial Duke MSBTD dataset or to the MSBTD code.
+
+The experiments have been parameterized in such a way that each of the wavelet family, decomposition level, thresholding method, choice of threshold, and noise type is individually adjustable. The seed number for the generation of the noise is set in order to get reproducible results. The results are put into the result tables for the purpose of reproducible comparison on all 17 test cases. The additional experiments use the same denoising, baseline, noise and metrics functions, the same noise parameters and seed, and their subsamples are selected with the same seed. Hence, all graphs of the extended evaluation can be regenerated from the saved result files.
+
+% ------------------------------------------------------------
+\subsection{Extended Evaluation on Two Additional Databases}
+\label{sec:extended_method}
+% ------------------------------------------------------------
+
+The Duke MSBTD database contains only 17 image pairs. To test whether the conclusions depend on this single small database, the same wavelet and baseline methods are applied to two further public OCT databases (described in Section~\ref{sec:additional_databases}): the Duke Srinivasan 2014 database [28] and OCTDL [29]. Neither provides an averaged high-SNR reference, so Track A cannot be repeated, and two experiments are used instead.
+
+\textit{Track B with a pseudo-reference.} The original image is used as the reference, the same four noise models at the same 16 conditions and the same seed as in Section~\ref{sec:noise} are added to it, the result is denoised, and MSE, PSNR, SSIM, CNR and ENL are computed against the original image. The reference therefore still contains its own real speckle, so this experiment measures how well added noise is removed and not how well real speckle is removed. It is not a substitute for Track A.
+
+\textit{Track C, native noise without reference.} Each image is denoised as it is and only CNR and ENL are measured, together with the same measures for the unprocessed image. MSE, PSNR and SSIM are not defined in this case. The regions of interest are the default heuristic regions of the project code (signal region: rows 30--70~\% and columns 20--80~\% of the image; background region: rows 2--15~\% of the image and the same columns), because the image sizes differ and no manual annotation was made.
+
+\textit{Sampling.} For Srinivasan 2014, 13 evenly spaced B-scans are taken from the central 60~\% of each of the 45 volumes (585 B-scans, 195 per class). For OCTDL, one image per patient is drawn at random (seed 42), giving 820 images. A second, smaller sample of 150 images per database is drawn with the same seed, stratified by class and spread as evenly as possible over volumes or patients (Srinivasan: 50 images per class from the 45 volumes; OCTDL: 150 patients, proportional to the class sizes).
+
+\textit{Reduced wavelet grid.} Evaluating all 144 configurations on all 1,405 images was not computationally feasible on the laptop used (an estimated 22 hours). Two wavelet families, sym8 and db8, were therefore run with the full grid of decomposition levels (1--4), modes (hard, soft) and strategies (VisuShrink, SureShrink, BayesShrink), that is 24 configurations per family, on all images. sym8 was chosen because it was selected as the best fixed configuration in Track A on the Duke database. db8 was added after a run of all six families on the 150-image samples ranked it first. All six families (144 configurations) were evaluated on the two 150-image samples to compare the wavelet families on the new data.
+
+\textit{Aggregation.} And for Duke database, the metrics will be firstly averaged in each group (volume for Srinivasan 2014, patient for OCTDL, dataset for Duke), and then the average and sample standard deviation (ddof ~= 1) will be calculated across all groups. The images/configurations are not considered as independent samples. In case of comparing two wavelets, the difference will be calculated in each group.
+% ============================================================
+% 4. MATERIALS AND DATASET
+% ============================================================
+\section{Materials and Dataset}
+
+The Duke Multiscale Sparsity Based Tomographic Denoising (MSBTD) dataset is used as the main dataset to evaluate wavelet-based denoising of spectral-domain Optical Coherence Tomography (SD-OCT) images. The dataset was introduced in the work of Fang \textit{et al.} [27] for sparsity-based denoising of SD-OCT images and was specifically designed to allow for quantitative OCT denoising experiments. This dataset contains original OCT images for testing, as well as reference images which have been averaged to ensure high signal-to-noise ratio. It is an ideal database to compare the performance of different algorithms for image restoration relative to the reference image. There are two other publicly available databases for generalization of results.(Section~\ref{sec:additional_databases}).
+
+% ------------------------------------------------------------
+\subsection{Duke MSBTD Dataset}
+% ------------------------------------------------------------
+
+The Duke MSBTD dataset was developed in association with the study of ``Sparsity Based Denoising of Spectral Domain Optical Coherence Tomography Images'' by Fang \textit{et al.} [27]. The original study used spectral-domain OCT data acquired using Bioptigen OCT systems and investigated computational methods for improving the quality of low-SNR OCT images.
+
+We have 17 major SDOCT data sets each of which has two main components: the raw data set or the B-scan and the corresponding averaged one. The raw data set provides the first impression and it is less precise due to the presence of noise. However, the noise is inherent in the nature of the imaging performed using the OCT device. In its turn, the averaged image is much more accurate and has a significantly lower noise level since it was obtained as a result of averaging several images [12]. That makes it especially useful in measurements and comparisons so we will use it as the reference data in our research.
+
+It's crucial to tell the difference between the averaged image and a perfect image with no noise. The reference image is created from actual OCT scans, so it may still have some noise, errors from lining up the images, and other issues that happen during the scanning process [5] [6]. Therefore, the averaged images are referred throughout this work as \emph{high-SNR reference images} or \emph{pseudo-ground-truth references}.
+
+% ------------------------------------------------------------
+\subsection{Dataset Composition}
+% ------------------------------------------------------------
+
+Before conducting the experiments, we made a more detailed examination of the dataset we had downloaded. Three kinds of objects can be found in the main directories of the dataset – namely, the raw images themselves, the images that have been averaged out, and in some cases, the outputs of the initial MSBTD implementation.
+The main picture used in this project is
+
+\begin{equation}
+\left(
+I_i^{\mathrm{raw}},
+I_i^{\mathrm{ref}}
+\right),
+\qquad i=1,\ldots,17,
+\end{equation}
+
+where $I_i^{\mathrm{raw}}$ represents the raw/test OCT image and $I_i^{\mathrm{ref}}$ represents its corresponding high-SNR averaged reference image.
+
+The images in our dataset are kept in the form of TIFF files and are in grayscale format. We do not make any alterations to the files; we maintain the originality of the file in its entirety. Other files which are included in the dataset such as the results of the original MSBTD are kept separately for comparison with our technique.
+% ------------------------------------------------------------
+\subsection{Dataset Characteristics}
+% ------------------------------------------------------------
+
+The principal characteristics of the dataset used in this study are summarized in Table~\ref{tab:dataset_characteristics}.
+
+\begin{table}[t]
+\centering
+\caption{Characteristics of the Duke MSBTD dataset used in this study.}
+\label{tab:dataset_characteristics}
+
+\resizebox{\fitwidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Description} \\
+\midrule
+Dataset & Duke MSBTD \\
+Modality & Spectral-Domain OCT (SD-OCT) \\
+Primary datasets & 17 \\
+Image type & Grayscale retinal OCT B-scans \\
+Input image & Raw/Test OCT image \\
+Reference image & Averaged high-SNR OCT image \\
+File format & TIFF \\
+Original MSBTD results & Available in supplied dataset \\
+Original software & Supplied MATLAB implementation \\
+Primary application & OCT image denoising \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+The initial dataset proves to be very valuable for conducting restoration experiments due to the availability of raw and test images together with their averaged references. The fact is that one is able to make a quantitative comparison based on the use of such a database. In addition, it does not use any clean images or those that were obtained through other databases, which can be somewhat arbitrary. Thus, it gives a good basis for comparing and, therefore, yields good results.
+
+% ------------------------------------------------------------
+\subsection{Dataset Preparation and Pairing}
+% ------------------------------------------------------------
+
+Prior to conducting the denoising tests, we initially evaluated the quality of the data set to ensure that the results of further processing will not be compromised. Specifically, a computer program was used to go through all of the files in the data set and select only those image pairs which were consistent in terms of being the original raw image and the reference image. This was an essential process as the test could proceed further with the selected file pairs only.
+
+Before dealing with image pairs, you have to begin with the loading of the raw image and the reference image. This is done through a specific function that leaves all the images intact, thus the initial pictures will be preserved just as they were before. In order to make the processing easier, a specific floating point copy of the image is created, which will be useful for numerical calculations. The original images remain untouched, allowing one to refer to them at any time necessary.
+
+The preprocessing sequence can be expressed as
+
+
+\begin{equation}
+I_{\mathrm{source}}
+\rightarrow
+I_{\mathrm{float}}
+\rightarrow
+I_{\mathrm{normalized}},
+\end{equation}
+
+where $I_{\mathrm{source}}$ denotes the original TIFF image, $I_{\mathrm{float}}$ is its floating-point representation, and $I_{\mathrm{normalized}}$ is the representation used for the subsequent denoising calculations.
+
+No unreported resizing, geometric warping, or cropping is applied before quantitative comparison. This is important because changes in image dimensions or spatial structure can directly affect MSE, PSNR, and SSIM measurements.
+
+% ------------------------------------------------------------
+\subsection{Reference Image Considerations}
+% ------------------------------------------------------------
+
+A core problem in OCT image denoising is the fact that there is no noise-free reference in-vivo image. The collection of an OCT image is influenced by the presence of speckle and other random elements generated during the optical process. Therefore, considering one OCT image from a clinical perspective to be noise-free is biased.
+
+In addition, the Duke MSBTD acquisition framework addresses an issue that is encountered through provision of high quality images that have been created by averaging several images. This creates a good reference image for use in our experiment. This is done by using the images provided as a benchmark for evaluating the rest of the images.
+The relationship between the two image types is
+
+\begin{equation}
+I_i^{\mathrm{raw}}
+\longrightarrow
+\text{Denoising Method}
+\longrightarrow
+\widehat{I}_i,
+\end{equation}
+
+followed by comparison with
+
+\begin{equation}
+I_i^{\mathrm{ref}},
+\end{equation}
+
+where $\widehat{I}_i$ denotes the denoised output and $I_i^{\mathrm{ref}}$ denotes the corresponding high-SNR averaged reference.
+
+This reference-image strategy is used for the native OCT denoising experiments and it even provides the basis for the controlled synthetic noise experiments, in which the averaged reference image is artificially degraded using predefined noise distributions before denoising.
+
+% ------------------------------------------------------------
+\subsection{Experimental Data Tracks}
+% ------------------------------------------------------------
+
+Two complementary data tracks are obtained from the same Duke MSBTD dataset.
+
+\subsubsection{Track A: Native OCT Denoising}
+
+For Track A, the raw/test image is used as the noisy input and the corresponding averaged image is used as the high-SNR reference:
+
+\begin{equation}
+I_i^{\mathrm{raw}}
+\rightarrow
+\text{Wavelet Denoising}
+\rightarrow
+\widehat{I}_i
+\rightarrow
+I_i^{\mathrm{ref}}.
+\end{equation}
+
+This track evaluates the ability of the proposed denoising framework to process degraded OCT images naturally.
+
+\subsubsection{Track B: Controlled Synthetic Noise}
+
+For Track B, the averaged reference image is first treated as the reference signal and as synthetically corrupted using controlled noise models:
+
+\begin{equation}
+I_i^{\mathrm{ref}}
+\rightarrow
+\text{Noise Injection}
+\rightarrow
+I_i^{\mathrm{noisy}}
+\rightarrow
+\text{Wavelet Denoising}
+\rightarrow
+\widehat{I}_i.
+\end{equation}
+
+The resulting output $\widehat{I}_i$ is then directly compared with the original reference $I_i^{\mathrm{ref}}$. The synthetic noise experiments include Gaussian, speckle, Poisson, and salt-and-pepper noise at multiple corruption levels.
+
+% ------------------------------------------------------------
+\subsection{Rationale for Dataset Selection}
+% ------------------------------------------------------------
+
+The Duke MSBTD dataset was selected owing to its simple format, which is in line with our objective of image cleaning through numerical operations. In contrast to other larger datasets that aim at classification of OCT images, the MSBTD dataset provides not only the initial images but also the clean versions, obtained by the use of the same imaging equipment.
+It is an ideal data set for studying the inherent noise in OCT images as well as controllable and adjustable noise in OCT images. Furthermore, it provides us the opportunity to analyze the effects of different denoising approaches such as the use of various wavelets, decomposition of the images at multiple levels, and the use of various thresholding approaches, in achieving the trade-off between noise removal and preservation of essential information in the image.
+
+While the original MSBTD software and its denoising performance will be used for comparison purposes, this research focuses on developing and verifying our new 2-D wavelet-based thresholding technique. This is not just another attempt to re-construct the original MSBTD algorithm.
+
+% ------------------------------------------------------------
+\subsection{Additional Databases for the Extended Evaluation}
+\label{sec:additional_databases}
+% ------------------------------------------------------------
+
+Due to the fact that the 17 image pairs represent a relatively limited dataset, two additional OCT databases have been incorporated into the study. These were included without any changes, and neither were any images cropped or altered in size, while color images were converted into grayscale according to the conventional luminance conversion algorithm.
+
+\textit{Duke Srinivasan 2014 database [28].} This database contains volumetric SD-OCT scans from 45 patients (15 normal, 15 with dry age-related macular degeneration and 15 with diabetic macular edema) acquired with a Spectralis system (Heidelberg Engineering), distributed as 8-bit grayscale TIFF B-scans of 496 pixels height and 512, 768 or 1024 pixels width. The images are de-identified and are provided for research and educational use; redistribution is prohibited, so the images are not included in the code repository. From each volume 13 evenly spaced B-scans from the central 60~\% of the volume were taken, giving 585 B-scans.
+
+\textit{OCTDL [29].} OCTDL is a labelled collection of 2,064 retinal OCT images from 821 patients (age-related macular degeneration, diabetic macular edema, epiretinal membrane, retinal artery occlusion, retinal vein occlusion, vitreomacular interface disease and normal eyes), acquired with an Optovue Avanti RTVue XR system (840~nm source) and distributed as JPEG files under a CC BY 4.0 licence. The label file supplied with the download lists 820 distinct patient identifiers, which is the number used here. One image per patient was drawn at random, giving 820 images of 199--710 pixels height and 553--1163 pixels width (RGB or RGBA JPEG files, converted to grayscale).
+
+Table~\ref{tab:three_databases} summarises the three databases. Neither new database contains an averaged high-SNR reference. Whether the scanner averaged frames when producing the Srinivasan 2014 B-scans is not examined here, and the 17 Duke cases are not claimed to come from 17 different subjects. In both databases the images show the natural noise of the acquisition, so a clean ground truth does not exist and the denoising metrics that need one are computed against a pseudo-reference (Section~\ref{sec:extended_method}).
+
+\begin{table}[t]
+\centering
+\caption{The three OCT databases used in this study.}
+\label{tab:three_databases}
+
+\resizebox{\fitwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+ & \textbf{Duke 2012 [27]} & \textbf{Srinivasan 2014 [28]} & \textbf{OCTDL [29]} \\
+\midrule
+Scanner & Bioptigen SD-OCT & Spectralis SD-OCT & Optovue Avanti RTVue XR \\
+Images used & 17 raw/averaged pairs & 585 B-scans & 820 images \\
+Groups for aggregation & 17 datasets & 45 volumes & 820 patients \\
+Averaged reference & Yes & No & No \\
+Conditions & Not stated in README & Normal, AMD, DME & AMD, DME, ERM, RAO, RVO, VID, normal \\
+Experiments & Tracks A and B & Tracks B and C & Tracks B and C \\
+Access & Duke website & Duke website (research use) & Zenodo (CC BY 4.0) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================
+% RESULTS
+% ============================================================
+\section{Results}
+
+All values are means over the 17 datasets, with the standard deviation across datasets given as $\pm$. In Track A, each of the 144 standard DWT configurations and the same 144 configurations with the homomorphic option were evaluated on all 17 datasets (4,896 DWT evaluations), together with the four baseline filters (68 evaluations), giving 4,964 evaluations. In Track B, each of the 16 noise conditions (four noise types at four levels each) was evaluated with the 144 DWT configurations and the four baseline filters on all 17 datasets, giving 40,256 evaluations. No evaluation produced an error. In Track B, one noise realisation was generated for each dataset and noise condition (fixed random seed). The averaged images are treated as high-SNR reference images, not as perfectly noise-free images. Sections~\ref{sec:trackA} and~\ref{sec:trackB} refer to the Duke database; Section~\ref{sec:extended_results} reports the extended evaluation on two further databases.
+
+% ------------------------------------------------------------
+\subsection{Track A: Native OCT Noise}
+\label{sec:trackA}
+% ------------------------------------------------------------
+
+Table~\ref{tab:results_trackA} and Fig.~\ref{fig:results_trackA_methods} compare the native noisy input, the baseline filters and the DWT configurations against the averaged reference. The noisy input has a mean PSNR of 17.74~dB and a mean SSIM of 0.081. Every denoising method improves both metrics. The best single fixed DWT configuration, selected by mean PSNR over the 17 datasets, was sym8, level 4, soft thresholding and SureShrink; the same configuration was selected in every leave-one-dataset-out fold. It reaches 27.33~dB PSNR and 0.662 SSIM, compared with 26.91~dB and 0.603 for the best baseline, Gaussian filtering with $\sigma=2$. The difference is 0.42~dB in PSNR and 0.059 in SSIM, and the DWT configuration is higher in both metrics on all 17 datasets. Both this configuration (level 4) and the Gaussian filter ($\sigma=2$) lie at the upper limit of the values tested. The db4/L3/soft/BayesShrink configuration reaches 25.35~dB and 0.444, which is 1.56~dB below the Gaussian filter ($\sigma=2$) and lower on all 17 datasets. The mean over all 144 standard configurations is 24.48~dB, which is below the Gaussian filter ($\sigma=2$) and 0.49 and 0.45~dB below the Gaussian filter ($\sigma=1$) and the median filter ($5\times5$), respectively. Choosing the best configuration separately for each dataset (using the reference) gives a mean PSNR of 27.35~dB, so it changes the mean by only 0.02~dB. The highest PSNR observed in a single evaluation is 30.36~dB (dataset 7, db4, level 4, soft, SureShrink); this is a single best value and not a mean.
+
+The pre-computed outputs of the original MSBTD software, which were not re-run, give 23.49~dB when scaled to $[0,1]$ and 26.76~dB when divided by 255, the same scaling used for the DWT outputs. Fig.~\ref{fig:results_trackA_per_dataset} gives the PSNR of every dataset. The best fixed DWT configuration is higher than the Gaussian filter ($\sigma=2$) on all 17 datasets, higher than the MSBTD output with native scaling on 16 datasets and higher than the min--max scaled MSBTD output on all 17, whereas the MSBTD output with native scaling is higher than the Gaussian filter on 9 of the 17 datasets. The two scalings therefore give different PSNR for identical images. The MSBTD dictionary was trained using the averaged image of the same dataset, so this comparison is not a blind one.
+
+\begin{table}[t]
+\centering
+\caption{Track A results against the averaged reference: baselines, DWT configurations and original MSBTD outputs. Sure and Bayes denote SureShrink and BayesShrink (mean $\pm$ SD over 17 datasets, standard DWT branch).}
+\label{tab:results_trackA}
+
+\resizebox{\fitwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Method} & \textbf{PSNR (dB)} & \textbf{SSIM} & \textbf{MSE} & \textbf{CNR} & \textbf{ENL} \\
+\midrule
+Noisy input (no denoising) & 17.74 $\pm$ 0.38 & 0.081 $\pm$ 0.008 & 0.0169 $\pm$ 0.0015 & 0.433 $\pm$ 0.255 & 4.72 $\pm$ 0.63 \\
+\midrule
+Gaussian filter ($\sigma=1$) & 24.97 $\pm$ 1.24 & 0.399 $\pm$ 0.028 & 0.0033 $\pm$ 0.0010 & 0.655 $\pm$ 0.335 & 11.46 $\pm$ 4.88 \\
+Gaussian filter ($\sigma=2$) & 26.91 $\pm$ 1.69 & 0.603 $\pm$ 0.046 & 0.0022 $\pm$ 0.0009 & 0.711 $\pm$ 0.357 & 13.64 $\pm$ 6.95 \\
+Median filter ($3\times3$) & 22.91 $\pm$ 0.88 & 0.276 $\pm$ 0.017 & 0.0052 $\pm$ 0.0011 & 0.623 $\pm$ 0.323 & 10.59 $\pm$ 3.67 \\
+Median filter ($5\times5$) & 24.93 $\pm$ 1.22 & 0.455 $\pm$ 0.030 & 0.0033 $\pm$ 0.0010 & 0.684 $\pm$ 0.341 & 13.27 $\pm$ 5.98 \\
+\midrule
+DWT, mean of 144 configs & 24.48 $\pm$ 1.38 & 0.417 $\pm$ 0.039 & 0.0043 $\pm$ 0.0013 & 0.640 $\pm$ 0.325 & 11.16 $\pm$ 4.97 \\
+DWT db4/L3/soft/Bayes & 25.35 $\pm$ 1.92 & 0.444 $\pm$ 0.090 & 0.0032 $\pm$ 0.0015 & 0.659 $\pm$ 0.324 & 12.01 $\pm$ 6.02 \\
+DWT sym8/L4/soft/Sure (best fixed) & 27.33 $\pm$ 1.79 & 0.662 $\pm$ 0.052 & 0.0020 $\pm$ 0.0009 & 0.734 $\pm$ 0.363 & 14.58 $\pm$ 7.90 \\
+\midrule
+MSBTD (min--max scaled) & 23.49 $\pm$ 2.34 & 0.532 $\pm$ 0.068 & 0.0051 $\pm$ 0.0025 & 0.697 $\pm$ 0.328 & 10.57 $\pm$ 8.89 \\
+MSBTD (native, $/255$) & 26.76 $\pm$ 2.00 & 0.570 $\pm$ 0.070 & 0.0023 $\pm$ 0.0012 & 0.697 $\pm$ 0.328 & 14.31 $\pm$ 8.57 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.65\columnwidth,keepaspectratio]{figures/results_trackA_methods.pdf}
+    \caption{Track A mean PSNR and SSIM of the noisy input, the baseline filters, selected DWT configurations and the original MSBTD outputs (bars: mean over 17 datasets; error bars: SD across datasets).}
+    \label{fig:results_trackA_methods}
+\end{figure}
+
+CNR and ENL were measured in fixed signal and background regions that are the same for all 17 datasets and are not guaranteed to be homogeneous. Across the 144 standard configurations, ENL and CNR are strongly rank-correlated with PSNR (mean Spearman coefficients of 0.98 each), so higher CNR and ENL values mainly reflect stronger smoothing and should be interpreted with caution.
+
+Table~\ref{tab:results_factors} shows the effect of each factor, averaged over the remaining factors, for the standard DWT branch. The six wavelet families differ by 0.06~dB or less in mean PSNR (24.44--24.50~dB). The decomposition level has a much larger effect, with mean PSNR increasing from 21.83~dB at level 1 to 25.98~dB at level 4. Soft thresholding (25.03~dB) is higher than hard thresholding (23.94~dB). VisuShrink and SureShrink give the same mean PSNR (25.31~dB), while BayesShrink gives 22.84~dB. Fig.~\ref{fig:results_trackA_level} shows that hard thresholding with BayesShrink improves only from 20.68~dB at level 1 to 21.48~dB at level 4, whereas the other five combinations of mode and strategy reach 25.78 to 27.24~dB at level 4.
+Fig.~\ref{fig:results_trackA_ssim_cnr_enl_level} shows SSIM, CNR and ENL against level for the same six combinations. SSIM increases with level for every combination, from 0.159--0.215 at level 1 to 0.199--0.656 at level 4, and the increase is small for hard thresholding with BayesShrink (0.159 to 0.199). CNR increases from 0.526--0.573 to 0.549--0.740 and ENL from 7.18--8.53 to 7.95--14.69, which is consistent with the stronger smoothing at deeper levels. Fig.~\ref{fig:results_trackA_factors} gives the PSNR and SSIM of each wavelet family and of each thresholding mode and strategy with their standard deviations across datasets; the differences between wavelet families are small compared with the spread across datasets.
+
+\begin{table}[t]
+\centering
+\caption{Track A effect of each factor on the standard DWT branch (mean $\pm$ SD over 17 datasets, averaged over the other factors).}
+\label{tab:results_factors}
+
+\resizebox{\fitwidth}{!}{%
+\begin{tabular}{llcc}
+\toprule
+\textbf{Factor} & \textbf{Value} & \textbf{PSNR (dB)} & \textbf{SSIM} \\
+\midrule
+Wavelet & db2 & 24.49 $\pm$ 1.38 & 0.418 $\pm$ 0.039 \\
+ & db4 & 24.44 $\pm$ 1.38 & 0.415 $\pm$ 0.039 \\
+ & db8 & 24.50 $\pm$ 1.39 & 0.418 $\pm$ 0.039 \\
+ & Haar & 24.48 $\pm$ 1.36 & 0.413 $\pm$ 0.038 \\
+ & sym4 & 24.50 $\pm$ 1.40 & 0.418 $\pm$ 0.040 \\
+ & sym8 & 24.49 $\pm$ 1.40 & 0.418 $\pm$ 0.040 \\
+\midrule
+Level & 1 & 21.83 $\pm$ 0.86 & 0.204 $\pm$ 0.018 \\
+ & 2 & 24.47 $\pm$ 1.34 & 0.395 $\pm$ 0.036 \\
+ & 3 & 25.66 $\pm$ 1.64 & 0.521 $\pm$ 0.051 \\
+ & 4 & 25.98 $\pm$ 1.72 & 0.547 $\pm$ 0.054 \\
+\midrule
+Mode & Hard & 23.94 $\pm$ 1.33 & 0.384 $\pm$ 0.035 \\
+ & Soft & 25.03 $\pm$ 1.44 & 0.449 $\pm$ 0.043 \\
+\midrule
+Strategy & BayesShrink & 22.84 $\pm$ 1.42 & 0.283 $\pm$ 0.052 \\
+ & SureShrink & 25.31 $\pm$ 1.40 & 0.483 $\pm$ 0.037 \\
+ & VisuShrink & 25.31 $\pm$ 1.38 & 0.484 $\pm$ 0.036 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.65\columnwidth,keepaspectratio]{figures/results_trackA_level.pdf}
+    \caption{Track A mean PSNR against decomposition level for each thresholding mode and threshold-selection strategy (standard DWT branch, averaged over wavelet families and datasets).}
+    \label{fig:results_trackA_level}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{figures/results_trackA_ssim_cnr_enl_level.pdf}
+    \caption{Track A mean SSIM, CNR and ENL against decomposition level for each thresholding mode and threshold-selection strategy (standard DWT branch, averaged over wavelet families and datasets).}
+    \label{fig:results_trackA_ssim_cnr_enl_level}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{figures/results_trackA_factors.pdf}
+    \caption{Track A PSNR and SSIM by wavelet family and by thresholding mode and threshold-selection strategy (standard DWT branch; mean over the other factors, error bars: SD across 17 datasets, as in Table~\ref{tab:results_factors}).}
+    \label{fig:results_trackA_factors}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.65\columnwidth,keepaspectratio]{figures/results_trackA_per_dataset.pdf}
+    \caption{Track A PSNR for each of the 17 datasets: noisy input, median filter ($5\times5$), Gaussian filter ($\sigma=2$), original MSBTD output (native scaling) and the best fixed DWT configuration.}
+    \label{fig:results_trackA_per_dataset}
+\end{figure}
+
+Table~\ref{tab:results_homomorphic} compares the standard and homomorphic branches, each averaged over all 144 configurations. In the implemented pipeline the exponentiated output of the homomorphic branch is rescaled by min--max normalisation, whereas the standard branch clips its output. The homomorphic branch gives a mean PSNR of 14.52~dB against 24.48~dB for the standard branch. It is lower in PSNR than the standard branch in all 2,448 paired evaluations (144 configurations on 17 datasets). As shown in Fig.~\ref{fig:results_trackA_homomorphic_level}, the PSNR of the homomorphic branch decreases slightly with level (14.92~dB at level 1 and 14.21~dB at level 4), whereas that of the standard branch increases (21.83 to 25.98~dB).
+
+\begin{table}[t]
+\centering
+\caption{Track A standard versus homomorphic DWT (mean $\pm$ SD over 17 datasets, averaged over all 144 configurations).}
+\label{tab:results_homomorphic}
+
+\resizebox{\fitwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Branch} & \textbf{PSNR (dB)} & \textbf{SSIM} & \textbf{CNR} & \textbf{ENL} \\
+\midrule
+Standard DWT & 24.48 $\pm$ 1.38 & 0.417 $\pm$ 0.039 & 0.640 $\pm$ 0.325 & 11.16 $\pm$ 4.97 \\
+Homomorphic DWT & 14.52 $\pm$ 0.70 & 0.111 $\pm$ 0.010 & 0.362 $\pm$ 0.228 & 3.56 $\pm$ 0.68 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.65\columnwidth,keepaspectratio]{figures/results_trackA_homomorphic_level.pdf}
+    \caption{Track A mean PSNR against decomposition level for the standard and homomorphic DWT branches (averaged over wavelet families, modes, strategies and datasets).}
+    \label{fig:results_trackA_homomorphic_level}
+\end{figure}
+
+% ------------------------------------------------------------
+\subsection{Track B: Synthetic Noise}
+\label{sec:trackB}
+% ------------------------------------------------------------
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.65\columnwidth,keepaspectratio]{figures/results_trackB_level.pdf}
+    \caption{Track B mean PSNR and SSIM against decomposition level for each noise type (mean over 17 datasets, averaged over noise levels, wavelet families, modes and strategies).}
+    \label{fig:results_trackB_level}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Track B outcomes according to noise condition (average across 17 data sets): noisy input, best baseline filter and best DWT setup. Best selections according to average PSNR in each condition. DWT setup: wavelet, level, mode, thresholding scheme (Bayes, Sure, Visu = BayesShrink, SureShrink, VisuShrink).}
+\label{tab:results_trackB}
+
+\resizebox{\fitwidth}{!}{%
+\begin{tabular}{llcc|lcc|lcc}
+\toprule
+& & \multicolumn{2}{c|}{\textbf{Noisy input}} & \multicolumn{3}{c|}{\textbf{Best baseline filter}} & \multicolumn{3}{c}{\textbf{Best DWT configuration}} \\
+\textbf{Noise} & \textbf{Level} & \textbf{PSNR (dB)} & \textbf{SSIM} & \textbf{Filter} & \textbf{PSNR (dB)} & \textbf{SSIM} & \textbf{Configuration} & \textbf{PSNR (dB)} & \textbf{SSIM} \\
+\midrule
+Gaussian & 0.01 & 39.99 & 0.949 & Gaussian $\sigma=1$ & 35.03 & 0.803 & Haar, L1, hard, Bayes & 36.30 & 0.860 \\
+ & 0.03 & 30.45 & 0.684 & Gaussian $\sigma=1$ & 34.20 & 0.775 & sym8, L4, soft, Bayes & 33.88 & 0.743 \\
+ & 0.05 & 26.02 & 0.449 & Gaussian $\sigma=1$ & 32.91 & 0.727 & sym8, L4, soft, Bayes & 33.25 & 0.721 \\
+ & 0.1 & 20.09 & 0.185 & Gaussian $\sigma=2$ & 31.49 & 0.683 & sym8, L4, soft, Bayes & 32.10 & 0.695 \\
+\midrule
+Poisson & 1 & 7.23 & 0.010 & Gaussian $\sigma=2$ & 20.78 & 0.332 & db8, L4, soft, Bayes & 22.44 & 0.614 \\
+ & 10 & 15.26 & 0.075 & Gaussian $\sigma=2$ & 29.37 & 0.611 & sym8, L4, soft, Bayes & 30.51 & 0.671 \\
+ & 100 & 25.11 & 0.417 & Gaussian $\sigma=1$ & 32.55 & 0.717 & sym8, L4, soft, Bayes & 33.03 & 0.718 \\
+ & 1000 & 35.10 & 0.869 & Gaussian $\sigma=1$ & 34.80 & 0.796 & db4, L1, soft, Bayes & 34.71 & 0.801 \\
+\midrule
+Salt-and-pepper & 0.01 & 25.20 & 0.739 & Median $3\times3$ & 34.53 & 0.769 & db8, L3, soft, Visu & 29.61 & 0.620 \\
+ & 0.03 & 20.42 & 0.423 & Median $3\times3$ & 34.46 & 0.767 & db8, L4, soft, Visu & 28.71 & 0.556 \\
+ & 0.05 & 18.20 & 0.259 & Median $3\times3$ & 34.37 & 0.766 & db8, L4, soft, Visu & 29.36 & 0.625 \\
+ & 0.1 & 15.19 & 0.106 & Median $3\times3$ & 33.86 & 0.759 & db8, L4, soft, Sure & 27.99 & 0.656 \\
+\midrule
+Speckle & 0.01 & 29.57 & 0.692 & Gaussian $\sigma=1$ & 34.01 & 0.775 & sym8, L4, soft, Bayes & 33.44 & 0.752 \\
+ & 0.03 & 24.83 & 0.449 & Gaussian $\sigma=2$ & 32.40 & 0.717 & sym8, L3, soft, Sure & 32.16 & 0.700 \\
+ & 0.05 & 22.64 & 0.337 & Gaussian $\sigma=2$ & 32.04 & 0.707 & sym8, L3, soft, Sure & 31.67 & 0.692 \\
+ & 0.1 & 19.70 & 0.211 & Gaussian $\sigma=2$ & 31.23 & 0.685 & sym8, L3, soft, Sure & 30.81 & 0.675 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{figures/results_trackB_noise.pdf}
+    \caption{Track B mean PSNR against noise level for the noisy input, the best baseline filter and the best DWT configuration in each noise condition (mean over 17 datasets; best entries chosen by mean PSNR within each condition, as in Table~\ref{tab:results_trackB}).}
+    \label{fig:results_trackB_noise}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{figures/results_trackB_ssim.pdf}
+    \caption{Track B mean SSIM against noise level for the noisy input, the best baseline filter and the best DWT configuration in each noise condition (mean over 17 datasets; the best entries are those selected by PSNR in Table~\ref{tab:results_trackB}).}
+    \label{fig:results_trackB_ssim}
+\end{figure}
+
+Table~\ref{tab:results_trackB} gives the Track B results for each noise condition. For each condition, the best fixed baseline filter (out of four) and the best DWT configuration (out of 144) were chosen by mean PSNR over the 17 datasets within that condition. The DWT entries are therefore selected separately for each condition and are optimistic for any fixed configuration.
+
+In case of Gaussian noise at levels 0.05 and 0.1, the best DWT configuration (sym8, level 4, soft, BayesShrink) performs better in terms of PSNR (33.25 against 32.91 and 32.10 against 31.49~dB respectively). In case of Gaussian noise at level 0.03 the filter wins (34.20 against 33.88~dB), while for the level 0.01 the noisy input outperforms both filters (39.99~dB). In case of Poisson noise at levels 1, 10 and 100 the best DWT configuration outperforms the best baseline filter, but for the level 1000 the noisy input (35.10~dB) has better PSNR compared to the best baseline filter (34.80~dB) and the best DWT configuration (34.71~dB). In case of speckle noise at levels 1, 10, 100 and 1000 the best baseline filter has better performance than the best DWT configuration in terms of PSNR, by 0.25 to 0.57~dB. In case of salt-and-pepper noise the median filter (3x3) outperforms the best DWT configuration in terms of PSNR at each level, by 4.9 to 5.9~dB.
+Fig.~\ref{fig:results_trackB_noise} plots the same comparison against noise level. Fig.~\ref{fig:results_trackB_ssim} gives the corresponding SSIM of the same entries (selected by PSNR): the best DWT configuration has the higher SSIM at all four Poisson levels and at Gaussian levels 0.01 and 0.1, whereas the best baseline filter has the higher SSIM at all four levels for speckle and salt-and-pepper noise. Fig.~\ref{fig:results_trackB_level} shows that, averaged over the other factors, PSNR rises from level 1 to level 3 for all four noise types. From level 3 to level 4 it increases by 0.35~dB for Poisson noise and 0.07~dB for salt-and-pepper noise, and decreases by 0.06~dB for Gaussian and speckle noise. SSIM also rises from level 1 to level 3 for all four noise types (by 0.04 to 0.20); from level 3 to level 4 it increases by 0.047 for Poisson noise and by less than 0.004 for the other three. These results are for synthetic noise added to the averaged images and do not represent clinical performance.
+
+% ------------------------------------------------------------
+\subsection{Extended Evaluation on Two Additional Databases}
+\label{sec:extended_results}
+% ------------------------------------------------------------
+
+The extended evaluation applies the same methods to the Srinivasan 2014 database (585 B-scans, 45 volumes) and OCTDL (820 images, 820 patients) as described in Section~\ref{sec:extended_method}. It comprises 2,145,230 result rows: sym8 on all images (288,405 rows for Srinivasan 2014 and 404,260 for OCTDL, including the unprocessed-image, baseline and Track C rows), db8 on all images (the same numbers of rows), and all six wavelet families on the 150-image samples (379,950 rows per database). No evaluation produced an error. Because the reference of the synthetic-noise experiment is the original, itself noisy, image, the PSNR values below are not comparable in absolute terms with Track A, and between databases they are only indicative.
+
+\textit{Synthetic noise (Track B).} Table~\ref{tab:results_extended_noise} and Fig.~\ref{fig:results_extended_noise} give, for each noise type, the unprocessed image, the best baseline filter and the best fixed sym8 and db8 configurations. For each noise type the configuration (and the filter) was chosen by mean PSNR over the four noise levels of that type, so the DWT entries are not chosen separately for every level as in Table~\ref{tab:results_trackB}; they are still chosen using the reference and are optimistic. The Duke rows are computed from the same Track B results as Table~\ref{tab:results_trackB}, restricted to sym8 and db8.
+
+\begin{table}[t]
+\centering
+\caption{Track B on the three databases, per noise type (mean PSNR in dB over the groups of each database and over the four noise levels of a type). Baseline: best of the four filters; sym8 and db8: best fixed configuration (level, mode, strategy) of each family. Groups: Duke 17 datasets, Srinivasan 45 volumes, OCTDL 820 patients.}
+\label{tab:results_extended_noise}
+
+\resizebox{\fitwidth}{!}{%
+\begin{tabular}{llcccrr}
+\toprule
+\textbf{Database} & \textbf{Noise} & \textbf{Input} & \multicolumn{2}{c}{\textbf{Best baseline}} & \textbf{sym8} & \textbf{db8} \\
+\midrule
+\multirow{4}{*}{Duke 2012} & Gaussian & 29.14 & Gaussian $\sigma{=}1$ & 32.93 & 33.61 & 33.59 \\
+ & Speckle & 24.19 & Gaussian $\sigma{=}2$ & 32.12 & 31.88 & 31.81 \\
+ & Poisson & 20.68 & Gaussian $\sigma{=}2$ & 28.89 & 30.15 & 30.12 \\
+ & Salt-and-pepper & 19.75 & Median $3{\times}3$ & 34.30 & 27.77 & 28.89 \\
+\midrule
+\multirow{4}{*}{Srinivasan 2014} & Gaussian & 29.76 & Median $3{\times}3$ & 30.12 & 32.94 & 32.86 \\
+ & Speckle & 26.05 & Median $3{\times}3$ & 29.15 & 28.06 & 27.98 \\
+ & Poisson & 22.95 & Gaussian $\sigma{=}1$ & 24.95 & 26.01 & 26.35 \\
+ & Salt-and-pepper & 18.59 & Median $3{\times}3$ & 31.74 & 23.22 & 23.89 \\
+\midrule
+\multirow{4}{*}{OCTDL} & Gaussian & 29.38 & Gaussian $\sigma{=}1$ & 29.44 & 30.66 & 30.61 \\
+ & Speckle & 25.30 & Gaussian $\sigma{=}1$ & 29.04 & 27.98 & 27.94 \\
+ & Poisson & 21.96 & Gaussian $\sigma{=}1$ & 25.81 & 25.76 & 26.08 \\
+ & Salt-and-pepper & 19.07 & Median $3{\times}3$ & 30.35 & 24.53 & 25.12 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{figures/extra_trackB_noise_types.pdf}
+    \caption{Track B mean PSNR per noise type on the three databases: unprocessed image, best baseline filter, and best fixed sym8 and db8 configuration (as in Table~\ref{tab:results_extended_noise}).}
+    \label{fig:results_extended_noise}
+\end{figure}
+
+The DWT achieves higher values than the best baseline filter for Gaussian noise on all three databases (sym8: 33.61 vs 32.93~dB on Duke, 32.94 vs 30.12~dB on Srinivasan 2014 and 30.66 vs 29.44~dB on OCTDL) and for Poisson noise with db8 (30.12 vs 28.89, 26.35 vs 24.95 and 26.08 vs 25.82~dB); for Poisson noise, the DWT with sym8 is slightly lower (by 0.05~dB) than the best baseline filter on OCTDL (25.76~dB). For speckle noise, the best baseline filter is higher on all three databases (by 0.24~dB on Duke, 1.09~dB on Srinivasan 2014 and 1.06~dB on OCTDL, relative to sym8), while for salt-and-pepper noise, the median filter ($3\times3$) outperforms both DWT filters on all three databases by 5.2 to 8.5~dB. The rankings of the methods according to the type of noise on the two new databases coincide with those on the Duke database, except as noted above.
+
+\textit{Wavelet families.} All six families were run on the 150-image samples. Table~\ref{tab:results_extended_families} and Fig.~\ref{fig:results_extended_families} compare them with the Duke Track B results of the same six families (all 17 datasets). Averaged over all 144 configurations and all 16 noise conditions, db8 has the highest PSNR on all three databases (28.35, 25.74 and 25.54~dB), followed by sym8 (28.14, 25.62 and 25.37~dB); Haar is lowest on all three (26.99, 24.58 and 24.18~dB), 0.7 to 0.8~dB below db2 and 1.2 to 1.4~dB below db8. The best fixed configuration of every family shows the same order (db8: 30.44, 26.43 and 26.52~dB; sym8: 30.20, 26.24 and 26.38~dB). The ranking of the families in Track B therefore agrees across the three databases. In Track A on the Duke database the six families differ by 0.06~dB or less (Table~\ref{tab:results_factors}), so the difference between families appears only in the synthetic-noise experiment. The 150-image samples are representative for sym8: the mean PSNR of sym8 on the sample (25.62 and 25.37~dB) is within 0.08~dB of that on all images (25.65 and 25.44~dB).
+
+\begin{table}[t]
+\centering
+\caption{Wavelet families in Track B on the three databases (all 144 configurations, all 16 noise conditions; mean $\pm$ SD of PSNR across groups, mean SSIM, and PSNR of the best fixed configuration of each family). Duke: 17 datasets (all images); Srinivasan 2014: 150 B-scans from 45 volumes; OCTDL: 150 patients.}
+\label{tab:results_extended_families}
+
+\resizebox{\fitwidth}{!}{%
+\begin{tabular}{lccc|ccc|ccc}
+\toprule
+ & \multicolumn{3}{c|}{\textbf{Duke 2012}} & \multicolumn{3}{c|}{\textbf{Srinivasan 2014}} & \multicolumn{3}{c}{\textbf{OCTDL}} \\
+\textbf{Wavelet} & \textbf{PSNR (dB)} & \textbf{SSIM} & \textbf{Best fixed} & \textbf{PSNR (dB)} & \textbf{SSIM} & \textbf{Best fixed} & \textbf{PSNR (dB)} & \textbf{SSIM} & \textbf{Best fixed} \\
+\midrule
+Haar & 26.99 $\pm$ 0.50 & 0.531 & 28.47 & 24.58 $\pm$ 0.93 & 0.576 & 25.61 & 24.18 $\pm$ 1.08 & 0.510 & 24.90 \\
+db2 & 27.76 $\pm$ 0.55 & 0.554 & 29.57 & 25.25 $\pm$ 0.95 & 0.596 & 25.97 & 25.01 $\pm$ 1.17 & 0.528 & 25.91 \\
+db4 & 27.99 $\pm$ 0.57 & 0.564 & 30.02 & 25.47 $\pm$ 0.95 & 0.606 & 26.11 & 25.25 $\pm$ 1.20 & 0.537 & 26.26 \\
+db8 & 28.35 $\pm$ 0.59 & 0.574 & 30.44 & 25.74 $\pm$ 0.99 & 0.613 & 26.43 & 25.54 $\pm$ 1.26 & 0.542 & 26.52 \\
+sym4 & 27.96 $\pm$ 0.57 & 0.562 & 29.94 & 25.46 $\pm$ 0.95 & 0.604 & 26.12 & 25.22 $\pm$ 1.21 & 0.534 & 26.19 \\
+sym8 & 28.14 $\pm$ 0.58 & 0.568 & 30.19 & 25.62 $\pm$ 0.96 & 0.609 & 26.24 & 25.37 $\pm$ 1.23 & 0.538 & 26.38 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{figures/extra_wavelet_families.pdf}
+    \caption{Track B mean PSNR and SSIM of the six wavelet families on the three databases (all 144 configurations and 16 noise conditions; error bars: SD across groups; Srinivasan 2014 and OCTDL: 150-image samples).}
+    \label{fig:results_extended_families}
+\end{figure}
+
+\textit{sym8 against db8 on all images.} Because db8 ranked first on the samples, it was also run on all images, so that sym8 and db8 can be compared on 585 and 820 images. Table~\ref{tab:results_extended_paired} gives the paired comparison over all 24 configurations and 16 noise conditions: the difference is computed within each group and summarised across groups. db8 has the higher mean PSNR in all 45 volumes of Srinivasan 2014, in 816 of 820 patients of OCTDL and in all 17 Duke datasets; the mean differences are +0.12, +0.17 and +0.21~dB, which is small compared with the spread of 1~dB or more between images. The SSIM difference is +0.004 on the two new databases (higher in all 45 volumes and in 770 of 820 patients) and +0.007 on Duke. Fig.~\ref{fig:results_extended_paired} shows that this difference depends on the noise type: db8 is higher for salt-and-pepper noise (+0.93, +0.62 and +0.67~dB on Duke, Srinivasan 2014 and OCTDL) and slightly higher for Poisson noise on the new databases (+0.05 and +0.08~dB), and slightly lower for Gaussian noise (by 0.03, 0.13 and 0.06~dB) and for speckle noise (by 0.04, 0.04 and 0.01~dB). The advantage of db8 over sym8 on average is therefore mainly an effect of the salt-and-pepper condition, where both are far below the median filter. Both families were kept in the full runs; the choice of sym8 followed from the Duke Track A result and not from the new databases.
+
+\begin{table}[t]
+\centering
+\caption{sym8 against db8 on all images (Track B, all 24 configurations per family and all 16 noise conditions). Differences are db8 minus sym8, computed within each group and summarised as mean $\pm$ SD across groups; wins: groups in which db8 is higher.}
+\label{tab:results_extended_paired}
+
+\resizebox{\fitwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Database} & \textbf{Groups} & \textbf{sym8 PSNR} & \textbf{db8 PSNR} & \textbf{Difference (dB)} & \textbf{Wins} & \textbf{sym8 SSIM} & \textbf{db8 SSIM} & \textbf{Difference} \\
+\midrule
+Duke 2012 & 17 & 28.14 & 28.35 & +0.21 $\pm$ 0.02 & 17/17 & 0.568 & 0.574 & +0.0065 $\pm$ 0.0008 \\
+Srinivasan 2014 & 45 & 25.65 & 25.77 & +0.12 $\pm$ 0.02 & 45/45 & 0.609 & 0.613 & +0.0041 $\pm$ 0.0012 \\
+OCTDL & 820 & 25.44 & 25.61 & +0.17 $\pm$ 0.04 & 816/820 & 0.546 & 0.550 & +0.0040 $\pm$ 0.0022 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.65\columnwidth,keepaspectratio]{figures/extra_sym8_vs_db8.pdf}
+    \caption{Paired PSNR difference db8 minus sym8 per noise type on all images of the three databases (mean over groups; error bars: SD across groups).}
+    \label{fig:results_extended_paired}
+\end{figure}
+
+\textit{Effect of the decomposition level.} Fig.~\ref{fig:results_extended_level} gives the PSNR of sym8 against level. On the Duke database it increases from 26.40~dB at level 1 to 29.01~dB at level 4, whereas on the new databases it is almost flat: 25.70 to 25.55~dB (Srinivasan 2014) and 25.08 to 25.54~dB (OCTDL, with a maximum of 25.60~dB at level 3). The best level depends on the noise type: level 4 for Gaussian and Poisson noise, level 3 for salt-and-pepper noise and a shallow level for speckle noise (level 1 on Srinivasan 2014 and level 2 on OCTDL), for the configurations selected per noise type. The strong level effect found in Track A therefore does not carry over to the added-noise experiment on the new databases.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{figures/extra_level_effect.pdf}
+    \caption{Track B mean PSNR of sym8 against decomposition level: all noise types on the three databases (left) and per noise type on the two new databases (right; averaged over modes and strategies; error bars on the left: SD across groups).}
+    \label{fig:results_extended_level}
+\end{figure}
+
+\textit{Native noise without reference (Track C).} Table~\ref{tab:results_extended_trackC} gives CNR and ENL of the unprocessed images, the four baseline filters and the sym8 configuration selected in Track B (and db8 with the same configuration). The wavelet outputs change CNR and ENL very little relative to the unprocessed images (CNR 0.998 against 0.996 and ENL 2.24 against 2.23 on Srinivasan 2014; CNR 1.358 against 1.302 and ENL 3.79 against 3.54 on OCTDL), whereas the Gaussian filter with $\sigma=2$ gives the highest values (CNR 1.099 and ENL 2.61 on Srinivasan 2014; CNR 1.434 and ENL 4.24 on OCTDL). As on the Duke database (Section~\ref{sec:trackA}), higher CNR and ENL mainly reflect stronger smoothing, the regions of interest are heuristic and not checked for homogeneity, and the spread across groups is large; these values therefore do not rank the methods in terms of image quality and the Track C results should not be read as evidence for or against any method.
+
+\begin{table}[t]
+\centering
+\caption{Track C (native noise, no reference): CNR and ENL of the unprocessed image, the baseline filters and the wavelet configuration selected in Track B (mean $\pm$ SD across groups; heuristic regions of interest).}
+\label{tab:results_extended_trackC}
+
+\resizebox{\fitwidth}{!}{%
+\begin{tabular}{llcc}
+\toprule
+\textbf{Database} & \textbf{Method} & \textbf{CNR} & \textbf{ENL} \\
+\midrule
+\multirow{8}{*}{Srinivasan 2014} & Noisy input & 0.996 $\pm$ 0.871 & 2.23 $\pm$ 0.56 \\
+ & Gaussian $\sigma{=}1$ & 1.055 $\pm$ 0.939 & 2.42 $\pm$ 0.66 \\
+ & Gaussian $\sigma{=}2$ & 1.099 $\pm$ 0.995 & 2.61 $\pm$ 0.75 \\
+ & Median $3{\times}3$ & 1.027 $\pm$ 0.919 & 2.42 $\pm$ 0.65 \\
+ & Median $5{\times}5$ & 1.056 $\pm$ 0.973 & 2.60 $\pm$ 0.75 \\
+ & sym8 best fixed  (sym8, 4, soft, bayes) & 0.998 $\pm$ 0.873 & 2.24 $\pm$ 0.57 \\
+ & db8  (same cfg) & 0.999 $\pm$ 0.874 & 2.24 $\pm$ 0.57 \\
+ & sym8, mean of 24 configs & 1.008 $\pm$ 0.884 & 2.28 $\pm$ 0.59 \\
+\midrule
+\multirow{8}{*}{OCTDL} & Noisy input & 1.302 $\pm$ 0.354 & 3.54 $\pm$ 1.89 \\
+ & Gaussian $\sigma{=}1$ & 1.378 $\pm$ 0.384 & 3.91 $\pm$ 2.21 \\
+ & Gaussian $\sigma{=}2$ & 1.434 $\pm$ 0.408 & 4.24 $\pm$ 2.49 \\
+ & Median $3{\times}3$ & 1.358 $\pm$ 0.377 & 3.79 $\pm$ 2.13 \\
+ & Median $5{\times}5$ & 1.386 $\pm$ 0.390 & 3.95 $\pm$ 2.29 \\
+ & sym8 best fixed  (sym8, 2, soft, sure) & 1.358 $\pm$ 0.376 & 3.79 $\pm$ 2.12 \\
+ & db8  (same cfg) & 1.359 $\pm$ 0.376 & 3.79 $\pm$ 2.12 \\
+ & sym8, mean of 24 configs & 1.343 $\pm$ 0.369 & 3.72 $\pm$ 2.04 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textit{Limitations of the extended evaluation.} (i) Since there is no average reference in the new database, the full reference measurements are performed on an image with real speckle; hence, the experiments are meant to analyze the influence of the wavelet parameters on additional noise and not on real speckle. (ii) The best settings are selected based on the reference and are overly optimistic. (iii) Full-size experiments involve two wavelet families while the six-family comparison involves 150 images sampled per family; the other four families were not applied to all images. (iv) The ROIs for CNR and ENL are heuristic; moreover, the image sizes and scanner are different across the two databases. (v) The Srinivasan 2014 B-scan images were not analyzed as to whether the averaging was done during acquisition.
+% ------------------------------------------------------------
+\subsection{Discussion}
+\label{sec:discussion}
+% ------------------------------------------------------------
+
+Table~\ref{tab:results_summary} condenses the comparison of the wavelet method with the spatial filters. For each noise type and database it gives the difference between the best fixed sym8 or db8 configuration and the best baseline filter (positive: the wavelet method is higher in PSNR). The sign of the difference is the same on all three databases for every noise type, which is the main result of the extended evaluation: the wavelet method is higher for Gaussian noise (by 0.7 to 2.8~dB) and Poisson noise (by 0.3 to 1.4~dB), and the Gaussian or median filter is higher for speckle noise (by 0.2 to 1.1~dB) and salt-and-pepper noise (by 5.2 to 7.9~dB). The magnitude of the difference varies with the database, so the Duke values cannot be transferred to other databases as numbers, only as a ranking.
+
+\begin{table}[!t]
+\centering
+\caption{Summary of Track B on the three databases: PSNR of the best fixed DWT configuration (sym8 or db8, family in brackets) minus PSNR of the best baseline filter, in dB. Positive values mean the wavelet method is higher.}
+\label{tab:results_summary}
+
+\resizebox{\fitwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Noise type} & \textbf{Duke 2012} & \textbf{Srinivasan 2014} & \textbf{OCTDL} \\
+\midrule
+Gaussian & +0.68 (sym8) & +2.82 (sym8) & +1.22 (sym8) \\
+Speckle & $-$0.24 (sym8) & $-$1.09 (sym8) & $-$1.06 (sym8) \\
+Poisson & +1.26 (sym8) & +1.41 (db8) & +0.26 (db8) \\
+Salt-and-pepper & $-$5.42 (db8) & $-$7.85 (db8) & $-$5.23 (db8) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Speckle is the noise type that resembles the native noise of OCT most closely, and it is the one for which the spatial filters were higher on every database. The speckle added in Track B is a simplified multiplicative model applied to images that are already smooth or averaged, and the homomorphic (logarithmic) branch was not used in Track B because it performed far below the standard branch in Track A (Table~\ref{tab:results_homomorphic}). The result therefore does not show that wavelet thresholding is unsuitable for real OCT speckle. On real speckle (Track A, Duke), the best fixed DWT configuration was 0.42~dB higher than the best Gaussian filter, a small margin, and the comparison is limited to one database of 17 images.
+
+The substantial benefit of the median filter for the case of salt-and-pepper noise follows from the property that impulsive outliers generate large wavelet coefficients, which are not suppressed by the threshold selected according to the noise level; no separate investigation was done for this case. The differences between the wavelet families are very small for all experiments, being much smaller than the differences between the methods and the differences between the images. The Haar is the worst family in Track B for all three image sets, while db8 and sym8 are nearly equivalent. One possible explanation for the order is the larger number of vanishing moments of the longer wavelets, but it was not investigated here. There are differences between the level effects in different experiments: the deeper levels turned out to be noticeably better for the raw Duke images, while the PSNR for the added-noise images on the two new databases practically did not depend on the level. One possible explanation, which was not investigated here, is the need for the coarser scale for removal of the spatially correlated speckles in the raw images.
+
+There are three limitations that can be identified in regard to all the above statements. The first limitation is that the only one among the presented databases to have averaged reference is the Duke database. Thus, results regarding the elimination of true speckle are obtained based on 17 pairs of images, whereas the other two databases test the robustness to noise addition. The second limitation is that the optimal parameters are found based on the reference and, therefore, are optimistic since a practical algorithm must determine the parameter configuration beforehand.
+
+\textit{Evaluation coverage.} The evaluation uses three public OCT databases: the Duke MSBTD database with 17 paired cases (a noisy raw image and an averaged high-SNR reference; Track A, 4,964 evaluations, and Track B, 40,256 evaluations), the Srinivasan 2014 database (585 B-scans from 45 volumes) and OCTDL (820 images from 820 patients), for which Track B with a pseudo-reference and Track C without reference were run (2,145,230 result rows). The wavelet-thresholding method is compared with four baseline filters (Gaussian $\sigma=1$ and $2$, median $3\times3$ and $5\times5$) and, on the Duke database, with the pre-computed MSBTD outputs, using MSE, PSNR, SSIM, CNR and ENL. Tables~\ref{tab:results_trackA} and~\ref{tab:results_trackB} give the numerical baseline comparison on the Duke database, Table~\ref{tab:results_extended_noise} gives it for all three databases, and Figs.~\ref{fig:results_trackA_methods}--\ref{fig:results_extended_level} give the corresponding graphs. The tables and graphs of Sections~\ref{sec:trackA} and~\ref{sec:trackB} are produced by \texttt{src/paper\_results.py} and those of Section~\ref{sec:extended_results} by \texttt{scripts/extra\_results.py}, from the stored experiment outputs.
+
+\FloatBarrier
+
+
+% ============================================================
+% CONCLUSION
+% ============================================================
+\section{Conclusion}
+
+The study has been carried out in great detail on the Duke database of 17 pairs of datasets, and to ensure generality, two additional publicly available databases of 585 and 820 images have been used to see the effect of different variables on the results. Different wavelet basis functions have been tried such as Haar, Daubechies, and Symlet with different levels of decomposition and different thresholding modes and threshold selection techniques. Effects of different kinds of noises have also been studied such as Gaussian, speckle, Poisson, and salt and pepper noise. Different parameters have been used to analyze the results of the algorithm, such as mean square error, peak signal to noise ratio, structural similarity index, contrast to noise ratio, and equivalent number of looks. This allowed them to assess not only how accurately the images were reconstructed but also how well the structural details were preserved.
+
+These results show that the choice of wavelet configuration plays an important role in the performance of OCT denoising and that there is no one-size-fits-all solution as far as the noise model or performance criterion are concerned. For the native OCT dataset, more successful wavelets could be seen from the deeper level of decomposition and soft thresholding category, whereas for the synthetic noise set, it was found that different configurations were most successful for different types of noise distributions.
+
+The expanded comparison demonstrates that the comparison of wavelet methods and spatial filters based on noise type applies to the two new databases as well: the wavelet technique performs better with Gaussian and Poisson noise, while the Gaussian and median filters perform better with speckle and salt-and-pepper noise, respectively, the latter being significantly higher. The wavelet family affects the native noise of the Duke database marginally (no more than 0.06~dB), while the difference between the families becomes noticeable in the case of added noise; in particular, Haar lags behind by 0.7 to 1.4~dB compared to other wavelets, and db8 outperforms sym8 on all three databases by 0.12 to 0.21~dB on average due to salt-and-pepper noise. The high dependence of the performance on the decomposition level observed with the Duke raw images does not appear to be valid for the added-noise experiments on the two new databases. The findings are subject to the limitation of the lack of averaged references for the new databases, the reduced wavelet grid used for all images, and the choice of configuration with the reference.
+
+In general, this study proves that the 2-D DWT denoising is an approach that is intuitive, deterministic, and computationally feasible, allowing for a clear connection between transform coefficients and thresholds chosen and the quality of the restored image. In addition, it gives a basis of comparison with more complicated algorithms of OCT images restoration such as sparse, self-supervised, transformer, and diffusion-based models.
+
+Potential research directions include studying advanced wavelet families, shift-invariant, and complex wavelet transforms, more sophisticated speckle models for OCT, region-dependent threshold adaptation, databases with averaged references, as well as comparisons to contemporary self-supervised and generative denoising approaches.
+
+% ============================================================
+% REFERENCES
+% ============================================================
+
+\begin{thebibliography}{00}
+
+\bibitem{Abbasi2023}
+A.~Abbasi, A.~Monadjemi, L.~Fang, H.~Rabbani, B.~J. Antony, and H.~Ishikawa,
+``Mixed multiscale BM4D for three-dimensional optical coherence tomography denoising,''
+\emph{Computers in Biology and Medicine},
+vol.~155,
+p.~106658,
+2023,
+doi: 10.1016/j.compbiomed.2023.106658.
+
+\bibitem{Darooei2023}
+R.~Darooei, M.~Nazari, R.~Kafieh, and H.~Rabbani,
+``Dual-Tree Complex Wavelet Input Transform for Cyst Segmentation in OCT Images Based on a Deep Learning Framework,''
+\emph{Photonics},
+vol.~10,
+no.~1,
+p.~11,
+2023,
+doi: 10.3390/photonics10010011.
+
+\bibitem{Ahmed2024}
+H.~Ahmed, Q.~Zhang, R.~Donnan, and A.~Alomainy,
+``Denoising of Optical Coherence Tomography Images in Ophthalmology Using Deep Learning: A Systematic Review,''
+\emph{Journal of Imaging},
+vol.~10,
+no.~4,
+p.~86,
+2024,
+doi: 10.3390/jimaging10040086.
+
+\bibitem{Jovanov2024}
+L.~Jovanov and W.~Philips,
+``Denoising in optical coherence tomography volumes for improved 3D visualization,''
+\emph{Optics Express},
+vol.~32,
+no.~6,
+pp.~10302--10316,
+2024,
+doi: 10.1364/OE.478957.
+
+\bibitem{Ge2024DBSN}
+C.~Ge, X.~Yu, M.~Yuan, Z.~Fan, M.~Chen, et~al.,
+``Dual blind-spot network for self-supervised denoising in OCT images,''
+\emph{Biomedical Signal Processing and Control},
+vol.~97,
+p.~106682,
+2024,
+doi: 10.1016/j.bspc.2024.106682.
+
+\bibitem{Yao2024}
+B.~Yao, L.~Jin, J.~Hu, Y.~Liu, Y.~Yan, Q.~Li, and Y.~Lu,
+``PSCAT: A lightweight transformer for simultaneous denoising and super-resolution of OCT images,''
+\emph{Biomedical Optics Express},
+vol.~15,
+no.~5,
+pp.~2958--2976,
+2024,
+doi: 10.1364/BOE.521453.
+
+\bibitem{YangPhysics2024}
+L.~Yang, D.~Wu, W.~Gao, R.~X. Xu, and M.~Sun,
+``Physics-Based Practical Speckle Noise Modeling for Optical Coherence Tomography Image Denoising,''
+\emph{Photonics},
+vol.~11,
+no.~6,
+p.~569,
+2024,
+doi: 10.3390/photonics11060569.
+
+\bibitem{Li2025}
+F.~Li, Q.~Wu, B.~Jia, and Z.~Yang,
+``Speckle Noise Removal in OCT Images via Wavelet Transform and DnCNN,''
+\emph{Applied Sciences},
+vol.~15,
+no.~12,
+p.~6557,
+2025,
+doi: 10.3390/app15126557.
+
+\bibitem{Qian2025}
+Y.~Qian and Y.~Meng,
+``Multi-Level Feature Fusion Attention Generative Adversarial Network for Retinal Optical Coherence Tomography Image Denoising,''
+\emph{Applied Sciences},
+vol.~15,
+no.~12,
+p.~6697,
+2025,
+doi: 10.3390/app15126697.
+
+\bibitem{YangDiffusion2025}
+B.~Yang, Y.~Huang, Y.~Xie, J.~Li, S.~Jia, and Q.~Hao,
+``Time-step encoded high-frequency enhanced diffusion model for OCT retinal image denoising,''
+\emph{Biomedical Optics Express},
+vol.~16,
+no.~11,
+pp.~4571--4587,
+2025,
+doi: 10.1364/BOE.575221.
+
+\bibitem{Zhang2026}
+G.~Zhang, Z.~Li, H.~Zhao, Z.~Peng, and H.~Xie,
+``A Frequency-Aware Self-Supervised Framework for MEMS-OCT Denoising,''
+\emph{Biosensors},
+vol.~16,
+no.~3,
+p.~177,
+2026,
+doi: 10.3390/bios16030177.
+
+\bibitem{Bepery2026}
+C.~Bepery, G.~M.~A. Rahaman, R.~Debnath, S.~Saha, M.~S. Islam,
+M.~E.~I. Abir, and S.~K. Sarker,
+``BanglaOCT2025: A Population-Specific Fovea-Centric OCT Dataset with Self-Supervised Volumetric Restoration Using Flip-Flop Swin Transformers,''
+\emph{Diagnostics},
+vol.~16,
+no.~3,
+p.~420,
+2026,
+doi: 10.3390/diagnostics16030420.
+
+\bibitem{Wei2023}
+W.~Wei, H.~Chen, J.~Gao, S.~Fu, and J.~Li,
+``OCT image denoising algorithm based on discrete wavelet transform and spatial domain feature fusion,''
+\emph{Journal of Modern Optics},
+vol.~70,
+no.~2,
+pp.~124--141,
+2023.
+
+\bibitem{Fang2023}
+Y.~Fang, X.~Shao, B.~Liu, and H.~Lv,
+``Optical coherence tomography image despeckling based on tensor singular value decomposition and fractional edge detection,''
+\emph{Heliyon},
+vol.~9,
+no.~7,
+p.~e17735,
+2023.
+
+\bibitem{Schottenhamml2023}
+J.~Schottenhamml, T.~W\"{u}rfl, S.~B. Ploner, L.~Husvogt, B.~Hohberger,
+J.~G. Fujimoto, and A.~Maier,
+``SSN2V: unsupervised OCT denoising using speckle split,''
+\emph{Scientific Reports},
+vol.~13,
+p.~10382,
+2023.
+
+\bibitem{Ge2024}
+C.~Ge, X.~Yu, M.~Yuan, Z.~Fan, J.~Chen, P.~P. Shum, and L.~Liu,
+``Self-supervised Self2Self denoising strategy for OCT speckle reduction with a single noisy image,''
+\emph{Biomedical Optics Express},
+vol.~15,
+no.~2,
+pp.~1233--1252,
+2024.
+
+\bibitem{Juneja2023}
+M.~Juneja, G.~S. Chhatwal, S.~Bhattacharya, N.~Thakur, and P.~Jindal,
+``Autoencoder-based dense denoiser and block-based Wiener filter for noise reduction of optical coherence tomography,''
+\emph{Computers \& Electrical Engineering},
+vol.~108,
+p.~108708,
+2023.
+
+\bibitem{Wu2023}
+X.~Wu, W.~Gao, and H.~Bian,
+``Self-denoising method for OCT images with single spectrogram-based deep learning,''
+\emph{Optics Letters},
+vol.~48,
+no.~19,
+pp.~4945--4948,
+2023.
+
+\bibitem{Li2026}
+S.~Li, M.~Dan, Y.~Chu, Y.~Zhao, and P.~Zhao,
+``Cross-domain knowledge integration framework for optical coherence tomography images denoising,''
+\emph{Biomedical Signal Processing and Control},
+vol.~113,
+p.~108916,
+2026.
+
+\bibitem{Chen2026}
+Z.~Chen, J.~Wang, D.~Xu, Y.~Fan, Q.~Feng, and X.~Chen,
+``PSB-DSN: a two-stage unsupervised denoising enhancement network for OCT images based on pixel shuffle and blind spot masking,''
+\emph{Biomedical Optics Express},
+vol.~17,
+no.~2,
+pp.~734--754,
+2026.
+
+\bibitem{Reddy2024}
+I.~S.~S.~Reddy, K.~B.~Prakash, P.~H.~Reddy, T.~Singh, A.~Mandal, and S.~Chatterjee,
+``Image denoising using multiscale transforms,''
+in \emph{2024 15th International Conference on Computing Communication and Networking Technologies (ICCCNT)},
+pp.~1--6,
+2024,
+doi: 10.1109/ICCCNT61001.2024.10724429.
+
+\bibitem{Singh2014Restoration}
+T.~Singh,
+``Novel restoration process for degraded image,''
+in \emph{Proc. 5th International Conference on Signal and Image Processing (ICSIP)},
+Bangalore, India,
+2014.
+[Online]. Available: \url{https://www.amrita.edu/publication/novel-restoration-process-for-degraded-image/}
+
+\bibitem{Singh2014Curvelet}
+T.~Singh,
+``A curvelet averaging and filtering based algorithm development of GUI for denoising mammograms using conventional and proposed algorithm,''
+in \emph{Proc. International Conference on Image and Signal Processing (ICISP)},
+Elsevier,
+pp.~247--256,
+2014.
+[Online]. Available: \url{https://www.amrita.edu/faculty/tripty-singh/}
+
+\bibitem{Doke2017}
+A.~R.~Doke and T.~Singh,
+``Comparative analysis of wavelet transform methods for fusion of {CT} and {PET} images,''
+in \emph{Proc. International Conference on Power, Control, Signals and Instrumentation Engineering (ICPCSI)},
+Chennai, India,
+2017.
+[Online]. Available: \url{https://ieeexplore.ieee.org/abstract/document/8392098}
+
+\bibitem{Nair2018}
+C.~A.~Nair and R.~Lavanya,
+``Enhanced empirical wavelet transform for denoising of fundus images,''
+in \emph{Soft Computing Systems},
+\emph{Communications in Computer and Information Science},
+vol.~837,
+pp.~116--124,
+2018,
+doi: 10.1007/978-981-13-1936-5\_13.
+
+\bibitem{Pankaj2018}
+D.~Pankaj, K.~A.~Narayanankutty, and D.~Govind,
+``Image denoising using total variation wavelet Galerkin method,''
+\emph{Procedia Computer Science},
+vol.~143,
+2018.
+[Online]. Available: \url{https://www.sciencedirect.com/science/article/pii/S1877050918321185}
+
+\bibitem{Fang2012}
+L.~Fang, S.~Li, Q.~Nie, J.~A. Izatt, C.~A. Toth, and S.~Farsiu,
+``Sparsity based denoising of spectral domain optical coherence tomography images,''
+\emph{Biomedical Optics Express},
+vol.~3,
+no.~5,
+pp.~927--942,
+2012.
+
+\bibitem{Srinivasan2014}
+P.~P. Srinivasan, L.~A. Kim, P.~S. Mettu, S.~W. Cousins, G.~M. Comer, J.~A. Izatt, and S.~Farsiu,
+``Fully automated detection of diabetic macular edema and dry age-related macular degeneration from optical coherence tomography images,''
+\emph{Biomedical Optics Express},
+vol.~5,
+no.~10,
+pp.~3568--3577,
+2014.
+[Online]. Available: \url{https://people.duke.edu/~sf59/Srinivasan_BOE_2014_dataset.htm}
+
+\bibitem{Kulyabin2024}
+M.~Kulyabin \emph{et~al.},
+``{OCTDL}: Optical coherence tomography dataset for image-based deep learning methods,''
+\emph{Scientific Data},
+2024.
+[Online]. Available: \url{https://zenodo.org/records/10839556}
+\end{thebibliography}
+\end{document}

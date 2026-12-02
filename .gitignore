@@ -54,3 +54,8 @@ results/tables/full_track_b_results.csv
 extra_datasets/
 results/extra_datasets/*.csv
 results/extra_datasets/**/*.csv
+report_workspace/presentation/backups/
+report_workspace/presentation/template/
+CERTIFICATE.docx
+MediVision_AI_Certificate.pdf
+twocol.pdf
